@@ -15,6 +15,13 @@
       "when": 1797015015487,
       "tag": "0001_tighten_public_read_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797015380886,
+      "tag": "0002_restrict_product_image_reads",
+      "breakpoints": true
     }
   ]
 }
