@@ -9,7 +9,7 @@ import { Truck, RefreshCcw, ShieldCheck, MessageCircle, MapPin, Clock, Instagram
 import { buildWhatsAppLink, STORE_INFO } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 
-export const INSTAGRAM_HANDLE = "jes.storejoinville";
+export const INSTAGRAM_HANDLE = "jes.storejoinvilleoficial";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
 // Imagens do catálogo real, servidas pelo proxy público do storage.

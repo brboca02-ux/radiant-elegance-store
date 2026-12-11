@@ -16,8 +16,8 @@ export const STORE_INFO = {
   country: "BR",
   street: "Rua Carlos Emílio Alexandre Schwartz, 335",
   postalCode: "89235-188",
-  phone: "+55 41 8407-5860",
-  whatsapp: "554184075860",
+  phone: "+55 47 99146-4684",
+  whatsapp: "5547991464684",
   mapsEmbed:
     "https://www.google.com/maps?q=Rua+Carlos+Em%C3%ADlio+Alexandre+Schwartz+335%2C+Joinville%2C+Santa+Catarina%2C+Brazil+89235-188&output=embed",
 };

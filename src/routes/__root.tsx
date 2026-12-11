@@ -157,7 +157,7 @@ const organizationJsonLd = {
   },
   description:
     "J&S Store — moda masculina e feminina em Joinville/SC. Camisas polo, camisetas peruanas, bermudas de sarja e calças jeans importadas.",
-  telephone: "+55 41 8407-5860",
+  telephone: "+55 47 99146-4684",
   email: "contato@jsstore.com.br",
   address: {
     "@type": "PostalAddress",
@@ -167,7 +167,7 @@ const organizationJsonLd = {
     postalCode: "89235-188",
     addressCountry: "BR",
   },
-  sameAs: ["https://www.instagram.com/jes.storejoinville/"],
+  sameAs: ["https://www.instagram.com/jes.storejoinvilleoficial/"],
 };
 
 const websiteJsonLd = {
@@ -195,7 +195,7 @@ const localBusinessJsonLd = {
   image: LOGO_URL,
   logo: LOGO_URL,
   url: `${SITE_URL}/`,
-  telephone: "+55 41 8407-5860",
+  telephone: "+55 47 99146-4684",
   priceRange: "$$",
   currenciesAccepted: "BRL",
   paymentAccepted: "Pix, Cartão de crédito, Boleto",
@@ -232,7 +232,7 @@ const localBusinessJsonLd = {
       closes: "20:00",
     },
   ],
-  sameAs: ["https://www.instagram.com/jes.storejoinville/"],
+  sameAs: ["https://www.instagram.com/jes.storejoinvilleoficial/"],
 };
 
 

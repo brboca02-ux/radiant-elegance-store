@@ -64,7 +64,7 @@ function TrocasPage() {
 
       <h2>5. Como solicitar</h2>
       <ol>
-        <li>Chame no WhatsApp <strong>(47) 98473-7077</strong> com o <strong>número do pedido</strong> e uma foto da peça.</li>
+        <li>Chame no WhatsApp <strong>(47) 99146-4684</strong> com o <strong>número do pedido</strong> e uma foto da peça.</li>
         <li>Prazo de resposta: <strong>1 dia útil</strong>.</li>
         <li>Após recebermos e conferirmos a peça, processamos a troca, o vale-compra ou o estorno.</li>
       </ol>
