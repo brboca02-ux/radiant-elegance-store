@@ -166,7 +166,7 @@ function OrdersListPage() {
         </div>
 
         {/* KPIs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           <Kpi label="Total" value={String(kpis.total)} />
           <Kpi label="Pedidos Hoje" value={String(kpis.hoje)} />
           <Kpi label="Aguardando envio" value={String(kpis.aguardando)} />
@@ -176,8 +176,8 @@ function OrdersListPage() {
         {/* Filtros */}
         <div className="rounded-xl border border-border bg-background p-4 mb-6 space-y-3">
           {/* Linha 1: busca + status + sort + toggle avançado */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-            <div className="relative lg:col-span-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3">
+            <div className="relative xl:col-span-5">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 value={q} onChange={(e) => setQ(e.target.value)}
@@ -188,7 +188,7 @@ function OrdersListPage() {
             <select
               value={status} onChange={(e) => setStatus(e.target.value as never)}
               aria-label="Status do pedido"
-              className="h-10 w-full rounded-md border border-border bg-background text-sm px-3 lg:col-span-3"
+              className="h-10 w-full rounded-md border border-border bg-background text-sm px-3 xl:col-span-3"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -199,7 +199,7 @@ function OrdersListPage() {
             <select
               value={sort} onChange={(e) => setSort(e.target.value as SortKey)}
               aria-label="Ordenar"
-              className="h-10 w-full rounded-md border border-border bg-background text-sm px-3 lg:col-span-2"
+              className="h-10 w-full rounded-md border border-border bg-background text-sm px-3 xl:col-span-2"
             >
               {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
                 <option key={k} value={k}>{SORT_LABEL[k]}</option>
@@ -208,7 +208,7 @@ function OrdersListPage() {
             <button
               type="button"
               onClick={() => setShowAdvanced((v) => !v)}
-              className="h-10 inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-background text-xs font-medium hover:bg-muted lg:col-span-2"
+              className="h-10 inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-background text-xs font-medium hover:bg-muted xl:col-span-2"
               aria-expanded={showAdvanced}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -247,7 +247,7 @@ function OrdersListPage() {
 
           {/* Linha avançada */}
           {showAdvanced && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-border">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 pt-2 border-t border-border">
               <div>
                 <label className="text-[11px] uppercase tracking-wider text-muted-foreground">Forma de pagamento</label>
                 <select
@@ -311,7 +311,7 @@ function OrdersListPage() {
 
 
         {/* Tabela desktop */}
-        <div className="hidden md:block rounded-xl border border-border bg-background overflow-x-auto">
+        <div className="hidden xl:block rounded-xl border border-border bg-background overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
@@ -374,17 +374,17 @@ function OrdersListPage() {
           </table>
         </div>
 
-        {/* Mobile cards */}
-        <div className="md:hidden space-y-3">
+        {/* Mobile & tablet cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xl:hidden">
           {filtered.map((o) => (
             <Link key={o.id} to="/pedidos/$id" params={{ id: o.id }}
-              className="block rounded-xl border border-border bg-background p-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <div className="font-semibold">{o.number}</div>
-                  <div className="text-xs text-muted-foreground">{o.customer.name}</div>
+              className="block rounded-xl border border-border bg-background p-4 min-w-0">
+              <div className="flex justify-between items-start gap-2">
+                <div className="min-w-0">
+                  <div className="font-semibold truncate">{o.number}</div>
+                  <div className="text-xs text-muted-foreground truncate">{o.customer.name}</div>
                 </div>
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${statusTone[o.status]}`}>
+                <span className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${statusTone[o.status]}`}>
                   {ORDER_STATUS_LABEL[o.status]}
                 </span>
               </div>
@@ -395,7 +395,7 @@ function OrdersListPage() {
             </Link>
           ))}
           {filtered.length === 0 && (
-            <p className="text-center text-sm text-muted-foreground py-10">Nenhum pedido encontrado.</p>
+            <p className="col-span-full text-center text-sm text-muted-foreground py-10">Nenhum pedido encontrado.</p>
           )}
         </div>
 

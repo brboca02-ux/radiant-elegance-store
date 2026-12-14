@@ -152,7 +152,7 @@ function DashboardPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
           {kpis.map(({ label, value, delta, icon: Icon, accent }) => (
             <Card key={label}>
               <div className="flex items-start justify-between">
@@ -169,8 +169,8 @@ function DashboardPage() {
           ))}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="lg:col-span-2">
+        <div className="mt-6 grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <Card className="xl:col-span-2">
             <SectionHeader title="Pedidos Recentes" hint="Últimas vendas registradas" to="/pedidos" />
             {recentOrders.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">Nenhum pedido ainda.</p>
@@ -224,7 +224,7 @@ function DashboardPage() {
             </div>
           </Card>
 
-          <Card className="lg:col-span-2">
+          <Card className="xl:col-span-2">
             <SectionHeader title="Produtos com Estoque Baixo" hint="Reposição recomendada" to="/produtos" />
             {lowStockItems.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">Nenhum item com estoque baixo. 🎉</p>

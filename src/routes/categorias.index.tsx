@@ -80,7 +80,7 @@ function CategoriesListPage() {
         </div>
 
         {/* Desktop table */}
-        <div className="hidden md:block rounded-xl border border-border bg-background overflow-x-auto">
+        <div className="hidden xl:block rounded-xl border border-border bg-background overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
@@ -138,12 +138,18 @@ function CategoriesListPage() {
           </table>
         </div>
 
-        {/* Mobile cards */}
-        <div className="md:hidden space-y-3">
+        {/* Mobile & tablet cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xl:hidden">
           {categories.map((c) => (
-            <div key={c.id} className="rounded-xl border border-border bg-background p-3 flex gap-3">
+            <div key={c.id} className="rounded-xl border border-border bg-background p-3 flex gap-3 min-w-0">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded bg-muted">
-                {getCategoryImage(c) && <img src={getCategoryImage(c)} alt="" className="h-full w-full object-cover" />}
+                {getCategoryImage(c) ? (
+                  <img src={getCategoryImage(c)} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="h-full w-full flex items-center justify-center text-muted-foreground">
+                    <ImageOff className="h-4 w-4" />
+                  </div>
+                )}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between gap-2">
