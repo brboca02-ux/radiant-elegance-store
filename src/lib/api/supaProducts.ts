@@ -76,16 +76,13 @@ const SELECT =
 // ----- Reads -------------------------------------------------------------
 export async function listAllProducts(): Promise<Product[]> {
   const { data, error } = await supabase
-    .from("products").select(SELECT).in("category_id", ["feminino", "masculino"])
+    .from("products")
+    .select(SELECT)
     .order("created_at", { ascending: false });
   if (error) throw error;
   if (!data) return []; // Supabase indisponível — retorna lista vazia sem quebrar
-  
-  // Apenas categorias Masculino e Feminino
-  const allowedCategories = ["masculino", "feminino"];
-  return (data as DbProduct[])
-    .map(rowToProduct)
-    .filter(p => allowedCategories.includes(p.category_id));
+
+  return (data as DbProduct[]).map(rowToProduct);
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {

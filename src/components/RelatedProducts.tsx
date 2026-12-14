@@ -6,8 +6,10 @@ import { ProductCard } from "./ProductCard";
 // Mapa de complementaridade: se o produto atual for "X", priorizamos as
 // categorias listadas para recomendar itens que combinem no look.
 const COMPLEMENTS: Record<string, string[]> = {
-  feminino: ["feminino", "masculino"],
-  masculino: ["masculino", "feminino"],
+  feminino: ["feminino", "plus-size-feminino", "masculino"],
+  masculino: ["masculino", "plus-size-masculino", "feminino"],
+  "plus-size-feminino": ["plus-size-feminino", "feminino", "plus-size-masculino"],
+  "plus-size-masculino": ["plus-size-masculino", "masculino", "plus-size-feminino"],
 };
 
 // Detecta "tipo" da peça pelo nome/descrição para casar melhor os pares.
