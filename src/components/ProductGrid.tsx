@@ -71,9 +71,12 @@ export function ProductGrid({
     const collection = resolveCollection(q);
     let active = products.filter((p) => p.status === "ativo");
 
-    // Exclui produtos já exibidos no ShowcaseCarousel, se solicitado
+    // Exclui produtos já exibidos no ShowcaseCarousel, se solicitado;
+    // se todos os produtos ativos estiverem marcados como vitrine, mantém todos como fallback
+    // para não deixar a seção "Recebidos da Semana" vazia.
     if (excludeShowcase) {
-      active = active.filter((p) => !p.showcase);
+      const nonShowcase = active.filter((p) => !p.showcase);
+      if (nonShowcase.length > 0) active = nonShowcase;
     }
 
     let filtered = active;
