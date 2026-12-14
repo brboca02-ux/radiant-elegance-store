@@ -3,7 +3,9 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Pencil, Copy, Archive, Plus, Search, ImageOff, Sparkles, Trash2, Star, ArchiveRestore } from "lucide-react";
-import { useProductsStore, CATEGORIES, effectiveStock, type ProductStatus } from "@/stores/productsStore";
+import { useProductsStore, mergeCategoryOptions, effectiveStock, type ProductStatus } from "@/stores/productsStore";
+import { useCategoriesStore } from "@/stores/categoriesStore";
+import { matchesProductQuery } from "@/lib/collections";
 
 export const Route = createFileRoute("/produtos/")({
   head: () => ({ meta: [{ title: "Produtos — J&S Store" }, { name: "robots", content: "noindex,nofollow" }] }),
@@ -26,6 +28,8 @@ function ProductsListPage() {
   const update = useProductsStore((s) => s.update);
   const remove = useProductsStore((s) => s.remove);
   const toggleShowcase = useProductsStore((s) => s.toggleShowcase);
+  const dbCategories = useCategoriesStore((s) => s.categories);
+  const categoryOptions = useMemo(() => mergeCategoryOptions(dbCategories), [dbCategories]);
 
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("");
@@ -34,7 +38,7 @@ function ProductsListPage() {
   const rows = useMemo(() => {
     return products.filter((p) => {
       if (q && !p.name.toLowerCase().includes(q.toLowerCase())) return false;
-      if (cat && p.category_id !== cat) return false;
+      if (cat && !matchesProductQuery(p, cat)) return false;
       if (status && p.status !== status) return false;
       return true;
     });
@@ -78,7 +82,7 @@ function ProductsListPage() {
           </div>
           <select value={cat} onChange={(e) => setCat(e.target.value)} className="rounded-md border border-border bg-background px-3 py-2 text-sm">
             <option value="">Todas as categorias</option>
-            {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {categoryOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-md border border-border bg-background px-3 py-2 text-sm">
             <option value="">Todos os status</option>
@@ -108,7 +112,7 @@ function ProductsListPage() {
               )}
               {rows.map((p) => {
                 const img = p.images.find((i) => i.is_primary) ?? p.images[0];
-                const cat = CATEGORIES.find((c) => c.id === p.category_id)?.name ?? p.category_id;
+                const cat = categoryOptions.find((c) => c.id === p.category_id)?.name ?? p.category_id;
                 return (
                   <tr key={p.id} className="border-t border-border hover:bg-muted/20">
                     <td className="px-3 py-3 2xl:px-4">
@@ -192,7 +196,7 @@ function ProductsListPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xl:hidden">
           {rows.map((p) => {
             const img = p.images.find((i) => i.is_primary) ?? p.images[0];
-            const cat = CATEGORIES.find((c) => c.id === p.category_id)?.name ?? p.category_id;
+            const cat = categoryOptions.find((c) => c.id === p.category_id)?.name ?? p.category_id;
             return (
               <div key={p.id} className="rounded-xl border border-border bg-background p-3 flex gap-3 min-w-0">
                 <div className="h-20 w-16 shrink-0 overflow-hidden rounded bg-muted">

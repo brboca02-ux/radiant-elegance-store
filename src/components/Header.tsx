@@ -10,7 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { DevBanner } from "./DevBanner";
 
 type SearchParam = { c?: string };
-type LinkItem = { label: string; c: string; highlight?: boolean };
+type LinkItem = { label: string; c: string; to?: "/masculino" | "/feminino" | "/plus-size-masculino" | "/plus-size-feminino"; highlight?: boolean };
 type Column = { title: string; items: LinkItem[] };
 type MegaContent = {
   columns: Column[];
@@ -25,8 +25,8 @@ const FEMININO: MegaContent = {
         { label: "Blusas e Tricôs", c: "blusa" },
         { label: "Calças", c: "calça" },
         { label: "Shorts", c: "short" },
-        { label: "Plus Size Feminino", c: "plus-size-feminino", highlight: true },
-        { label: "Ver tudo Feminino", c: "feminino" },
+        { label: "Plus Size Feminino", c: "plus-size-feminino", to: "/plus-size-feminino", highlight: true },
+        { label: "Ver tudo Feminino", c: "feminino", to: "/feminino" },
       ],
     },
     {
@@ -53,8 +53,8 @@ const MASCULINO: MegaContent = {
         { label: "Camisas Polo", c: "polo" },
         { label: "Camisetas", c: "camiseta" },
         { label: "Calças Jeans", c: "jeans" },
-        { label: "Plus Size Masculino", c: "plus-size-masculino", highlight: true },
-        { label: "Ver tudo Masculino", c: "masculino" },
+        { label: "Plus Size Masculino", c: "plus-size-masculino", to: "/plus-size-masculino", highlight: true },
+        { label: "Ver tudo Masculino", c: "masculino", to: "/masculino" },
       ],
     },
     {
@@ -247,8 +247,8 @@ export function Header() {
                       {col.items.map((it) => (
                         <li key={it.label}>
                           <Link
-                            to="/colecao"
-                            search={{ c: it.c } as SearchParam as never}
+                            to={it.to ?? "/colecao"}
+                            search={it.to ? undefined : ({ c: it.c } as SearchParam as never)}
                             onClick={() => setActiveMenu(null)}
                             className={`text-sm hover:text-gold transition ${
                               it.highlight ? "text-gold font-semibold" : "text-foreground/80"
@@ -345,8 +345,8 @@ export function Header() {
                                 {col.items.map((it) => (
                                   <li key={it.label}>
                                     <Link
-                                      to="/colecao"
-                                      search={{ c: it.c } as SearchParam as never}
+                                      to={it.to ?? "/colecao"}
+                                      search={it.to ? undefined : ({ c: it.c } as SearchParam as never)}
                                       onClick={() => setOpen(false)}
                                       className={`flex items-center min-h-11 text-sm py-2 hover:text-gold transition ${
                                         it.highlight ? "text-gold font-medium" : "text-foreground/80"

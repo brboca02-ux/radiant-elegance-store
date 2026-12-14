@@ -49,6 +49,10 @@ describe("computeFallbackSizes — calças e afins", () => {
     expect(sizes).toEqual(["46", "48", "50", "52", "54"]);
     expect(sizes).toContain("48");
     expect(sizes).toContain("50");
+    expect(computeFallbackSizes({ category: "plus-size-masculino", pieceType: "Bermuda sarja" }))
+      .toEqual(["46", "48", "50", "52", "54"]);
+    expect(computeFallbackSizes({ category: "plus-size-feminino", pieceType: "Shorts" }))
+      .toEqual(["46", "48", "50", "52", "54"]);
   });
 
   it("calça masculina usa 38–48", () => {

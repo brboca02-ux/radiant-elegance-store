@@ -5,6 +5,7 @@ import { Pencil, Trash2, Plus, ImageOff, Star, ExternalLink } from "lucide-react
 import { useCategoriesStore, type CategoryStatus } from "@/stores/categoriesStore";
 import { useProductsStore } from "@/stores/productsStore";
 import { useSiteMedia } from "@/lib/api/siteMedia";
+import { matchesProductQuery } from "@/lib/collections";
 
 export const Route = createFileRoute("/categorias/")({
   head: () => ({ meta: [{ title: "Categorias — J&S Store" }, { name: "robots", content: "noindex,nofollow" }] }),
@@ -30,11 +31,14 @@ function CategoriesListPage() {
     return c.image;
   };
   const countFor = (category: { id: string; slug: string }) =>
-    products.filter(
-      (p) =>
-        (p.category_id === category.id || p.category_id === category.slug) &&
-        p.status !== "arquivado",
-    ).length;
+    products.filter((p) => {
+      if (p.status === "arquivado") return false;
+      if (p.category_id === category.id || p.category_id === category.slug) return true;
+      return (
+        ["masculino", "feminino", "plus-size-masculino", "plus-size-feminino"].includes(category.slug) &&
+        matchesProductQuery(p, category.slug)
+      );
+    }).length;
 
   return (
     <AdminShell active="produtos" tabs={[{ label: "Produtos", to: "/produtos" }, { label: "Categorias", to: "/categorias" }]}>

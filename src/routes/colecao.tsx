@@ -123,16 +123,12 @@ function ColecaoPage() {
           <Link to="/colecao" search={{}} className={chip(!safe)}>
             Todos
           </Link>
-          {CATEGORIES.map((cat) => (
-            <Link
-              key={cat.id}
-              to="/colecao"
-              search={{ c: cat.id }}
-              className={chip(safe === cat.id)}
-            >
-              {cat.name}
-            </Link>
-          ))}
+          <Link to="/masculino" className={chip(safe === "masculino")}>
+            Masculino
+          </Link>
+          <Link to="/feminino" className={chip(safe === "feminino")}>
+            Feminino
+          </Link>
           <Link to="/plus-size-masculino" className={chip(safe === "plus-size-masculino")}>
             Plus Size Masculino
           </Link>

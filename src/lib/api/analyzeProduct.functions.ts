@@ -8,7 +8,7 @@ export type DetectedColor = { name: string; hex: string; image_index: number };
 export type AnalyzedProduct = {
   name: string;
   description: string;
-  category_id: "feminino" | "masculino";
+  category_id: "feminino" | "masculino" | "plus-size-masculino" | "plus-size-feminino";
   piece_type: string;
   color: string;
   colors: DetectedColor[];
@@ -19,7 +19,7 @@ export type AnalyzedProduct = {
   meta_description: string;
 };
 
-const CATEGORIES = ["feminino", "masculino"];
+const CATEGORIES = ["feminino", "masculino", "plus-size-masculino", "plus-size-feminino"];
 
 export const analyzeProductImage = createServerFn({ method: "POST" })
   .inputValidator(
@@ -61,9 +61,9 @@ Formato exato:
 Regras:
 - "colors": uma entrada por cor visível, com hex real aproximado e nome curto em português (ex: "Rosa Pink", "Azul Marinho", "Cinza Mescla", "Verde Esmeralda"). Não repita a mesma cor duas vezes.
 - "brand"/"brands": NUNCA invente marca. Só informe se houver texto/logo realmente legível na peça ou etiqueta; caso contrário devolva "" e [].
-- "sizes_suggested": tamanhos típicos para essa peça. Calças, shorts e bermudas femininas (numeração): ["36","38","40","42","44"]. Calças, shorts e bermudas masculinas: ["38","40","42","44","46","48"]. Numeração ampliada (peças 50+): ["50","52","54","56"]. Demais roupas (camisetas, polos, camisas, t-shirts, tricot): ["P","M","G","GG"]. Se a peça for claramente tamanho único (ex: echarpe, cinto, poncho, ou etiqueta dizendo U), inclua apenas ["Único"].
+- "sizes_suggested": tamanhos típicos para essa peça. Calças, shorts e bermudas femininas (numeração): ["36","38","40","42","44"]. Calças, shorts e bermudas masculinas: ["38","40","42","44","46","48"]. Numeração ampliada / Plus Size parte de baixo (peças 46–56): ["46","48","50","52","54","56"]. Plus Size parte de cima (camisetas/polos/blusas G1+): ["G1","G2","G3"]. Demais roupas (camisetas, polos, camisas, t-shirts, tricot): ["P","M","G","GG"]. Se a peça for claramente tamanho único (ex: echarpe, cinto, poncho, ou etiqueta dizendo U), inclua apenas ["Único"].
 - "piece_type": nome específico da peça (2-4 palavras), sem cor nem marca.
-- Categoria: peças femininas → "feminino"; peças masculinas → "masculino". A loja vende somente moda masculina e feminina adulta.`;
+- Categoria: peças femininas padrão → "feminino"; peças masculinas padrão → "masculino"; peças femininas com modelagem ou numeração Plus Size (G1–G4, 46–56) → "plus-size-feminino"; peças masculinas com modelagem ou numeração Plus Size (G1–G4, 48–56) → "plus-size-masculino". A loja vende moda masculina e feminina adulta, incluindo linha Plus Size.`;
 
     const userContent: Array<Record<string, unknown>> = [
       {

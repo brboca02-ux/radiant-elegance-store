@@ -9,9 +9,29 @@ export const STORE_ID = "store_js_store";
 export const CATEGORIES = [
   { id: "feminino", name: "Feminino" },
   { id: "masculino", name: "Masculino" },
+  { id: "plus-size-feminino", name: "Plus Size Feminino" },
+  { id: "plus-size-masculino", name: "Plus Size Masculino" },
 ] as const;
 
-export const SIZES = ["PP", "P", "M", "G", "GG", "XG"] as const;
+export function mergeCategoryOptions(
+  dbCategories?: ReadonlyArray<{ slug: string; name: string; status?: string }>,
+): Array<{ id: string; name: string }> {
+  const seen = new Set<string>();
+  const out: Array<{ id: string; name: string }> = [];
+  for (const c of CATEGORIES) {
+    seen.add(c.id);
+    out.push({ id: c.id, name: c.name });
+  }
+  for (const c of dbCategories ?? []) {
+    if (c.status && c.status !== "ativo") continue;
+    if (!c.slug || seen.has(c.slug)) continue;
+    seen.add(c.slug);
+    out.push({ id: c.slug, name: c.name });
+  }
+  return out;
+}
+
+export const SIZES = ["PP", "P", "M", "G", "GG", "XG", "G1", "G2", "G3"] as const;
 export type Size = (typeof SIZES)[number];
 
 export interface ProductImage {

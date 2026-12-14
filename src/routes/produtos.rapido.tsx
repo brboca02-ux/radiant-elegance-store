@@ -4,7 +4,8 @@ import { toast } from "sonner";
 import { AdminShell, PRODUCTS_TABS } from "@/components/AdminShell";
 import { analyzeProductImage, type AnalyzedProduct } from "@/lib/api/analyzeProduct.functions";
 import { uploadProductImage } from "@/lib/api/supaProducts";
-import { useProductsStore, slugify, SIZES, type ProductVariant } from "@/stores/productsStore";
+import { useProductsStore, mergeCategoryOptions, slugify, SIZES, type ProductVariant } from "@/stores/productsStore";
+import { useCategoriesStore } from "@/stores/categoriesStore";
 import { ArrowLeft as BackIcon, Sparkles as AIAcon, X as CloseIcon, Plus as AddIcon, ImageIcon as ImgIcon, Loader2 as Spinner, Check as CheckIcon, Camera as CamIcon } from "lucide-react";
 
 export const Route = createFileRoute("/produtos/rapido")({
@@ -25,6 +26,8 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 function QuickAddPage() {
   const navigate = useNavigate();
   const createProduct = useProductsStore((s) => s.create);
+  const dbCategories = useCategoriesStore((s) => s.categories);
+  const categoryOptions = useMemo(() => mergeCategoryOptions(dbCategories), [dbCategories]);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [images, setImages] = useState<QuickImage[]>([]);
@@ -326,7 +329,7 @@ function QuickAddPage() {
                       label="Categoria"
                       value={analyzed.category_id}
                       onChange={(v) => setAnalyzed({...analyzed, category_id: v as any})}
-                      options={[{ v: "feminino", l: "Feminino" }, { v: "masculino", l: "Masculino" }]}
+                      options={categoryOptions.map((c) => ({ v: c.id, l: c.name }))}
                     />
                     <div className="space-y-1.5">
                       <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Modo de Tamanho</span>

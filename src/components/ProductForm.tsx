@@ -3,9 +3,10 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { ArrowLeft, Trash2, Star, StarOff, Upload, GripVertical, X, Plus, Loader2, Sparkles, Check, ChevronDown, ChevronRight, Image as ImageIcon } from "lucide-react";
 import {
-  useProductsStore, CATEGORIES, SIZES, emptyProduct, slugify,
+  useProductsStore, mergeCategoryOptions, SIZES, emptyProduct, slugify,
   type Product, type ProductImage, type ProductVariant, type ProductStatus,
 } from "@/stores/productsStore";
+import { useCategoriesStore } from "@/stores/categoriesStore";
 import { uploadProductImage } from "@/lib/api/supaProducts";
 import { analyzeProductImage, type DetectedColor } from "@/lib/api/analyzeProduct.functions";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
@@ -18,6 +19,8 @@ export function ProductForm({ productId }: { productId?: string }) {
   const existing = useProductsStore((s) => (productId ? s.products.find((p) => p.id === productId) : undefined));
   const create = useProductsStore((s) => s.create);
   const update = useProductsStore((s) => s.update);
+  const dbCategories = useCategoriesStore((s) => s.categories);
+  const categoryOptions = useMemo(() => mergeCategoryOptions(dbCategories), [dbCategories]);
 
   const [data, setData] = useState<Omit<Product, "id" | "store_id" | "created_at">>(() =>
     existing
@@ -410,7 +413,7 @@ export function ProductForm({ productId }: { productId?: string }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field label="Categoria">
                   <select value={data.category_id} onChange={(e) => set("category_id", e.target.value)} className={input}>
-                    {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    {categoryOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </Field>
                 <Field label="Marca">
@@ -592,7 +595,7 @@ export function ProductForm({ productId }: { productId?: string }) {
               <div className="space-y-4">
                 {groupedVariants.map((group) => {
                   const colorKey = group.color.toLowerCase().trim() || "sem-cor";
-                  const fallbackSizes = computeFallbackSizes({ category: data.category_id });
+                  const fallbackSizes = computeFallbackSizes({ category: data.category_id, pieceType: data.name });
                   
                   return (
                     <div key={colorKey} className="group relative rounded-xl border border-border bg-muted/20 overflow-hidden">
@@ -811,7 +814,7 @@ export function ProductForm({ productId }: { productId?: string }) {
                       onChange={(e) => setAiCategory(e.target.value)}
                       className={`${input} h-9 text-xs`}
                     >
-                      {CATEGORIES.map((c) => (
+                      {categoryOptions.map((c) => (
                         <option key={c.id} value={c.id}>{c.name}</option>
                       ))}
                     </select>

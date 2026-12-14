@@ -1,7 +1,11 @@
 // Pure helpers para determinar tamanhos sugeridos e gerar variações.
 // Extraídos para permitir testes automatizados (ver variantSizes.test.ts).
 
-export type ProductCategoryId = "feminino" | "masculino";
+export type ProductCategoryId =
+  | "feminino"
+  | "masculino"
+  | "plus-size-masculino"
+  | "plus-size-feminino";
 
 const BOTTOM_RE = /(cal[çc]a|short|bermuda|saia|legging|pantalona|jogger)/i;
 
@@ -21,10 +25,13 @@ export function computeFallbackSizes(input: {
 }): string[] {
   const { category } = input;
   const isBottom = isBottomPiece(input.pieceType ?? "");
-  const isPlus = category === "plus-size";
+  const isPlus =
+    category === "plus-size" ||
+    category === "plus-size-masculino" ||
+    category === "plus-size-feminino";
   const isKids = category === "infantil";
   const isShoes = category === "calcados";
-  const isMasc = category === "masculino";
+  const isMasc = category === "masculino" || category === "plus-size-masculino";
 
   if (isShoes) {
     return isMasc
