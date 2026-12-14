@@ -1,4 +1,4 @@
-# jes.storejoinville
+# jes.storejoinvilleoficial
 
 Crie uma loja virtual premium de moda feminina inspirada nas melhores características da Dalla Store Brasil e Charisma.
 
