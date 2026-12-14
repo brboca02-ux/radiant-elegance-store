@@ -103,7 +103,7 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-muted/30 flex admin-scope">
       {/* Sidebar — desktop */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-border bg-[#0b0b0f] text-white sticky top-0 h-screen">
+      <aside className="hidden lg:flex w-56 xl:w-64 shrink-0 flex-col border-r border-border bg-[#0b0b0f] text-white sticky top-0 h-screen">
         <div className="px-5 h-16 flex items-center gap-2 border-b border-white/10">
           <div className="h-9 w-9 rounded-md bg-primary flex items-center justify-center">
             <Store className="h-4 w-4 text-primary-foreground" />
@@ -286,7 +286,7 @@ export function AdminShell({
       {/* Main */}
       <div className="flex-1 min-w-0 pt-14 lg:pt-0">
         {/* Admin top bar */}
-        <div className="hidden lg:flex sticky top-0 z-30 h-12 items-center justify-between px-6 lg:px-10 bg-gradient-to-r from-[#0b0b0f] via-[#161118] to-[#0b0b0f] border-b border-primary/30 text-white">
+        <div className="hidden lg:flex sticky top-0 z-30 h-12 items-center justify-between px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#0b0b0f] via-[#161118] to-[#0b0b0f] border-b border-primary/30 text-white">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />

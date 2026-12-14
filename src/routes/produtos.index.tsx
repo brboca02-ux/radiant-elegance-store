@@ -43,7 +43,7 @@ function ProductsListPage() {
   return (
     <AdminShell active="produtos" tabs={[{ label: "Produtos", to: "/produtos" }, { label: "Categorias", to: "/categorias" }]}>
     <div className="min-h-screen bg-muted/30">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Catálogo</p>
@@ -90,16 +90,16 @@ function ProductsListPage() {
 
         {/* Desktop table */}
         <div className="hidden xl:block rounded-xl border border-border bg-background overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full table-fixed text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="text-left font-medium px-4 py-3">Produto</th>
-                <th className="text-left font-medium px-4 py-3">Categoria</th>
-                <th className="text-left font-medium px-4 py-3">Preço</th>
-                <th className="text-left font-medium px-4 py-3">Estoque</th>
-                <th className="text-left font-medium px-4 py-3">Status</th>
-                <th className="text-left font-medium px-4 py-3">Vitrine</th>
-                <th className="text-right font-medium px-4 py-3">Ações</th>
+                <th className="w-[32%] text-left font-medium px-3 py-3 2xl:px-4">Produto</th>
+                <th className="w-[12%] text-left font-medium px-3 py-3 2xl:px-4">Categoria</th>
+                <th className="w-[15%] text-left font-medium px-3 py-3 2xl:px-4">Preço</th>
+                <th className="w-[9%] text-left font-medium px-3 py-3 2xl:px-4">Estoque</th>
+                <th className="w-[10%] text-left font-medium px-3 py-3 2xl:px-4">Status</th>
+                <th className="w-[8%] text-center font-medium px-3 py-3 2xl:px-4">Vitrine</th>
+                <th className="w-[14%] text-right font-medium px-3 py-3 2xl:px-4">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -111,32 +111,32 @@ function ProductsListPage() {
                 const cat = CATEGORIES.find((c) => c.id === p.category_id)?.name ?? p.category_id;
                 return (
                   <tr key={p.id} className="border-t border-border hover:bg-muted/20">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
+                    <td className="px-3 py-3 2xl:px-4">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div className="h-12 w-10 shrink-0 overflow-hidden rounded bg-muted">
                           {img ? <img src={img.url} alt="" className="h-full w-full object-cover" />
                             : <div className="h-full w-full flex items-center justify-center text-muted-foreground"><ImageOff className="h-4 w-4" /></div>}
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="font-medium truncate">{p.name}</p>
-                          <p className="text-xs text-muted-foreground">SKU {p.sku || "—"}</p>
+                          <p className="text-xs text-muted-foreground truncate">SKU {p.sku || "—"}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">{cat}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 2xl:px-4 text-muted-foreground truncate">{cat}</td>
+                    <td className="px-3 py-3 2xl:px-4 whitespace-nowrap">
                       {p.sale_price ? (
-                        <div>
+                        <div className="flex flex-wrap items-baseline gap-x-1.5">
                           <span className="font-medium">{BRL(p.sale_price)}</span>
-                          <span className="ml-2 text-xs line-through text-muted-foreground">{BRL(p.price)}</span>
+                          <span className="text-xs line-through text-muted-foreground">{BRL(p.price)}</span>
                         </div>
                       ) : <span className="font-medium">{BRL(p.price)}</span>}
                     </td>
-                    <td className="px-4 py-3">{effectiveStock(p)}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 2xl:px-4">{effectiveStock(p)}</td>
+                    <td className="px-3 py-3 2xl:px-4">
                       <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 capitalize ${statusBadge[p.status]}`}>{p.status}</span>
                     </td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-3 py-3 2xl:px-4 text-center">
                       <button 
                         onClick={() => { toggleShowcase(p.id); toast.success(p.showcase ? "Removido da vitrine" : "Adicionado à vitrine"); }}
                         className={`p-1.5 rounded-full transition-colors ${p.showcase ? "bg-gold/10 text-gold" : "text-muted-foreground hover:bg-muted"}`}
@@ -145,12 +145,12 @@ function ProductsListPage() {
                         <Star className={`h-4 w-4 ${p.showcase ? "fill-current" : ""}`} />
                       </button>
                     </td>
-                    <td className="px-4 py-3">
-                      <div className="flex justify-end gap-1">
+                    <td className="px-3 py-3 2xl:px-4">
+                      <div className="flex justify-end gap-0.5 2xl:gap-1">
                         <button onClick={() => navigate({ to: "/produtos/$id/editar", params: { id: p.id } })}
-                          className="rounded p-1.5 hover:bg-muted" title="Editar"><Pencil className="h-4 w-4" /></button>
+                          className="rounded p-1 2xl:p-1.5 hover:bg-muted" title="Editar"><Pencil className="h-4 w-4" /></button>
                         <button onClick={() => { duplicate(p.id); toast.success("Produto duplicado"); }}
-                          className="rounded p-1.5 hover:bg-muted" title="Duplicar"><Copy className="h-4 w-4" /></button>
+                          className="rounded p-1 2xl:p-1.5 hover:bg-muted" title="Duplicar"><Copy className="h-4 w-4" /></button>
                         {p.status === "arquivado" ? (
                           <button
                             onClick={() => {
@@ -158,7 +158,7 @@ function ProductsListPage() {
                                 .then(() => toast.success("Produto reativado"))
                                 .catch((e: any) => toast.error(e?.message ?? "Erro ao reativar"));
                             }}
-                            className="rounded p-1.5 hover:bg-muted text-emerald-700"
+                            className="rounded p-1 2xl:p-1.5 hover:bg-muted text-emerald-700"
                             title="Reativar produto"
                           >
                             <ArchiveRestore className="h-4 w-4" />
@@ -170,14 +170,14 @@ function ProductsListPage() {
                                 .then(() => toast.success("Produto arquivado (não foi apagado)"))
                                 .catch((e: any) => toast.error(e?.message ?? "Erro ao arquivar"));
                             }}
-                            className="rounded p-1.5 hover:bg-muted text-amber-700"
+                            className="rounded p-1 2xl:p-1.5 hover:bg-muted text-amber-700"
                             title="Arquivar (esconde da loja, sem apagar)"
                           >
                             <Archive className="h-4 w-4" />
                           </button>
                         )}
                         <button onClick={() => { if (confirm(`Apagar definitivamente "${p.name}"? Esta ação não pode ser desfeita.`)) { remove(p.id).then(() => toast.success("Produto apagado")).catch((e) => toast.error(e?.message ?? "Erro ao apagar")); } }}
-                          className="rounded p-1.5 hover:bg-muted text-red-700" title="Apagar"><Trash2 className="h-4 w-4" /></button>
+                          className="rounded p-1 2xl:p-1.5 hover:bg-muted text-red-700" title="Apagar"><Trash2 className="h-4 w-4" /></button>
 
                       </div>
                     </td>

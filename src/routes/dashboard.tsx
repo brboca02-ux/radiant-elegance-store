@@ -140,7 +140,7 @@ function DashboardPage() {
   return (
     <AdminShell active="dashboard">
     <div className="min-h-screen bg-muted/30">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Painel da loja</p>
@@ -176,24 +176,24 @@ function DashboardPage() {
               <p className="py-8 text-center text-sm text-muted-foreground">Nenhum pedido ainda.</p>
             ) : (
             <div className="overflow-x-auto -mx-2">
-              <table className="w-full text-sm">
+              <table className="w-full table-fixed text-sm">
                 <thead>
                   <tr className="text-left text-[11px] uppercase tracking-wider text-muted-foreground">
-                    <th className="px-2 py-2 font-medium">Pedido</th>
-                    <th className="px-2 py-2 font-medium">Cliente</th>
-                    <th className="px-2 py-2 font-medium">Total</th>
-                    <th className="px-2 py-2 font-medium">Status</th>
-                    <th className="px-2 py-2 font-medium text-right">Quando</th>
+                    <th className="w-[18%] px-2 py-2 font-medium">Pedido</th>
+                    <th className="w-[30%] px-2 py-2 font-medium">Cliente</th>
+                    <th className="w-[18%] px-2 py-2 font-medium">Total</th>
+                    <th className="w-[18%] px-2 py-2 font-medium">Status</th>
+                    <th className="w-[16%] px-2 py-2 font-medium text-right">Quando</th>
                   </tr>
                 </thead>
                 <tbody>
                   {recentOrders.map((o) => (
                     <tr key={o.id} className="border-t border-border">
-                      <td className="px-2 py-3 font-medium">{o.number}</td>
-                      <td className="px-2 py-3 text-muted-foreground">{o.customer.name || "—"}</td>
-                      <td className="px-2 py-3">{fmtBRL(o.total)}</td>
+                      <td className="px-2 py-3 font-medium truncate">{o.number}</td>
+                      <td className="px-2 py-3 text-muted-foreground truncate">{o.customer.name || "—"}</td>
+                      <td className="px-2 py-3 whitespace-nowrap">{fmtBRL(o.total)}</td>
                       <td className="px-2 py-3"><StatusPill s={statusLabel(o.status)} /></td>
-                      <td className="px-2 py-3 text-right text-xs text-muted-foreground">{timeAgo(o.created_at)}</td>
+                      <td className="px-2 py-3 text-right text-xs text-muted-foreground whitespace-nowrap">{timeAgo(o.created_at)}</td>
                     </tr>
                   ))}
                 </tbody>

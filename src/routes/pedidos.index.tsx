@@ -136,7 +136,7 @@ function OrdersListPage() {
   return (
     <AdminShell active="pedidos">
     <div className="min-h-screen bg-muted/30">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Operação</p>
@@ -312,37 +312,37 @@ function OrdersListPage() {
 
         {/* Tabela desktop */}
         <div className="hidden xl:block rounded-xl border border-border bg-background overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full table-fixed text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="text-left px-4 py-3 font-medium">Pedido</th>
-                <th className="text-left px-4 py-3 font-medium">Cliente</th>
-                <th className="text-left px-4 py-3 font-medium">Data</th>
-                <th className="text-right px-4 py-3 font-medium">Itens</th>
-                <th className="text-right px-4 py-3 font-medium">Total</th>
-                <th className="text-left px-4 py-3 font-medium">Pagamento</th>
-                <th className="text-left px-4 py-3 font-medium">Status</th>
-                <th className="text-right px-4 py-3 font-medium">Ações</th>
+                <th className="w-[11%] text-left px-3 py-3 2xl:px-4 font-medium">Pedido</th>
+                <th className="w-[21%] text-left px-3 py-3 2xl:px-4 font-medium">Cliente</th>
+                <th className="w-[13%] text-left px-3 py-3 2xl:px-4 font-medium">Data</th>
+                <th className="w-[6%] text-right px-3 py-3 2xl:px-4 font-medium">Itens</th>
+                <th className="w-[11%] text-right px-3 py-3 2xl:px-4 font-medium">Total</th>
+                <th className="w-[12%] text-left px-3 py-3 2xl:px-4 font-medium">Pagamento</th>
+                <th className="w-[11%] text-left px-3 py-3 2xl:px-4 font-medium">Status</th>
+                <th className="w-[15%] text-right px-3 py-3 2xl:px-4 font-medium">Ações</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((o) => (
                 <tr key={o.id} className="border-t border-border hover:bg-muted/30">
-                  <td className="px-4 py-3 font-medium">{o.number}</td>
-                  <td className="px-4 py-3">
-                    <div className="font-medium">{o.customer.name}</div>
-                    <div className="text-xs text-muted-foreground">{o.customer.email}</div>
+                  <td className="px-3 py-3 2xl:px-4 font-medium truncate">{o.number}</td>
+                  <td className="px-3 py-3 2xl:px-4">
+                    <div className="font-medium truncate">{o.customer.name}</div>
+                    <div className="text-xs text-muted-foreground truncate">{o.customer.email}</div>
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">{fmtDate(o.created_at)}</td>
-                  <td className="px-4 py-3 text-right">{o.items.reduce((a, i) => a + i.quantity, 0)}</td>
-                  <td className="px-4 py-3 text-right font-semibold">{fmtBRL(o.total)}</td>
-                  <td className="px-4 py-3 capitalize text-xs">{o.payment_method} · <span className="text-muted-foreground">{o.payment_status}</span></td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 2xl:px-4 text-muted-foreground whitespace-nowrap">{fmtDate(o.created_at)}</td>
+                  <td className="px-3 py-3 2xl:px-4 text-right">{o.items.reduce((a, i) => a + i.quantity, 0)}</td>
+                  <td className="px-3 py-3 2xl:px-4 text-right font-semibold whitespace-nowrap">{fmtBRL(o.total)}</td>
+                  <td className="px-3 py-3 2xl:px-4 capitalize text-xs truncate">{o.payment_method} · <span className="text-muted-foreground">{o.payment_status}</span></td>
+                  <td className="px-3 py-3 2xl:px-4">
                     <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${statusTone[o.status]}`}>
                       {ORDER_STATUS_LABEL[o.status]}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 2xl:px-4">
                     <div className="flex justify-end gap-1">
                       <Link to="/pedidos/$id" params={{ id: o.id }}
                         className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">

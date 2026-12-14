@@ -39,7 +39,7 @@ function CategoriesListPage() {
   return (
     <AdminShell active="produtos" tabs={[{ label: "Produtos", to: "/produtos" }, { label: "Categorias", to: "/categorias" }]}>
     <div className="min-h-screen bg-muted/30">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Catálogo</p>
@@ -81,50 +81,50 @@ function CategoriesListPage() {
 
         {/* Desktop table */}
         <div className="hidden xl:block rounded-xl border border-border bg-background overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full table-fixed text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="text-left font-medium px-4 py-3">Categoria</th>
-                <th className="text-left font-medium px-4 py-3">Slug</th>
-                <th className="text-left font-medium px-4 py-3">Produtos</th>
-                <th className="text-left font-medium px-4 py-3">Home / Menu</th>
-                <th className="text-left font-medium px-4 py-3">Status</th>
-                <th className="text-right font-medium px-4 py-3">Ações</th>
+                <th className="w-[28%] text-left font-medium px-3 py-3 2xl:px-4">Categoria</th>
+                <th className="w-[18%] text-left font-medium px-3 py-3 2xl:px-4">Slug</th>
+                <th className="w-[10%] text-left font-medium px-3 py-3 2xl:px-4">Produtos</th>
+                <th className="w-[20%] text-left font-medium px-3 py-3 2xl:px-4">Home / Menu</th>
+                <th className="w-[12%] text-left font-medium px-3 py-3 2xl:px-4">Status</th>
+                <th className="w-[12%] text-right font-medium px-3 py-3 2xl:px-4">Ações</th>
               </tr>
             </thead>
             <tbody>
               {categories.map((c) => (
                 <tr key={c.id} className="border-t border-border hover:bg-muted/20">
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
+                  <td className="px-3 py-3 2xl:px-4">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="h-12 w-12 shrink-0 overflow-hidden rounded bg-muted">
                         {getCategoryImage(c) ? <img src={getCategoryImage(c)} alt="" className="h-full w-full object-cover" />
                           : <div className="h-full w-full flex items-center justify-center text-muted-foreground"><ImageOff className="h-4 w-4" /></div>}
                       </div>
-                      <div>
-                        <p className="font-medium flex items-center gap-1.5">
-                          {c.name}
-                          {c.featured && <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />}
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium flex items-center gap-1.5 min-w-0">
+                          <span className="truncate">{c.name}</span>
+                          {c.featured && <Star className="h-3.5 w-3.5 shrink-0 fill-amber-500 text-amber-500" />}
                         </p>
                         <p className="text-xs text-muted-foreground">ordem {c.sort_order}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{c.slug}</td>
-                  <td className="px-4 py-3">{countFor(c)}</td>
-                  <td className="px-4 py-3 text-xs">
+                  <td className="px-3 py-3 2xl:px-4 font-mono text-xs text-muted-foreground truncate">{c.slug}</td>
+                  <td className="px-3 py-3 2xl:px-4">{countFor(c)}</td>
+                  <td className="px-3 py-3 2xl:px-4 text-xs">
                     <div className="flex flex-wrap gap-1">
                       {c.show_home && <span className="rounded bg-muted px-1.5 py-0.5">Home</span>}
                       {c.show_menu && <span className="rounded bg-muted px-1.5 py-0.5">Menu</span>}
                       {c.show_menu_mobile && <span className="rounded bg-muted px-1.5 py-0.5">Mobile</span>}
                     </div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 2xl:px-4">
                     <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 capitalize ${statusBadge[c.status]}`}>
                       {c.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 2xl:px-4">
                     <div className="flex justify-end gap-1">
                       <button onClick={() => navigate({ to: "/categorias/$id/editar", params: { id: c.id } })}
                         className="rounded p-1.5 hover:bg-muted" title="Editar"><Pencil className="h-4 w-4" /></button>

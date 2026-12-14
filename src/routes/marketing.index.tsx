@@ -85,7 +85,7 @@ function MarketingPage() {
 
   return (
     <AdminShell active="marketing">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex items-center gap-3">
           <Megaphone className="h-6 w-6 text-primary" />
           <div>

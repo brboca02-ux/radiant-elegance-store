@@ -373,7 +373,7 @@ export function ProductForm({ productId }: { productId?: string }) {
 
   return (
     <div className="min-h-screen bg-muted/30">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Link to="/produtos" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4">
           <ArrowLeft className="h-4 w-4" /> Voltar para produtos
         </Link>
@@ -397,8 +397,8 @@ export function ProductForm({ productId }: { productId?: string }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div className="xl:col-span-2 space-y-6">
             {/* Basics */}
             <Card title="Informações Básicas">
               <Field label="Nome">

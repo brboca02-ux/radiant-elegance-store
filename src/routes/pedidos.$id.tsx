@@ -245,7 +245,7 @@ function OrderDetailPage() {
 
   return (
     <div className="min-h-screen bg-muted/30 print:bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
         {/* Header */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 print:hidden">
           <div>
@@ -315,27 +315,27 @@ function OrderDetailPage() {
           <div className="xl:col-span-2 space-y-6">
             <Card title="Produtos" icon={<Package className="h-4 w-4" />}>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full table-fixed text-sm">
                   <thead className="text-[11px] uppercase tracking-wider text-muted-foreground">
                     <tr className="border-b border-border">
-                      <th className="text-left py-2 font-medium">Produto</th>
-                      <th className="text-right py-2 font-medium">Qtd</th>
-                      <th className="text-right py-2 font-medium">Preço</th>
-                      <th className="text-right py-2 font-medium">Subtotal</th>
+                      <th className="w-[52%] text-left py-2 font-medium">Produto</th>
+                      <th className="w-[10%] text-right py-2 font-medium">Qtd</th>
+                      <th className="w-[19%] text-right py-2 font-medium">Preço</th>
+                      <th className="w-[19%] text-right py-2 font-medium">Subtotal</th>
                     </tr>
                   </thead>
                   <tbody>
                     {order.items.map((it) => (
                       <tr key={it.id} className="border-b border-border last:border-0">
-                        <td className="py-3">
-                          <div className="font-medium">{it.name}</div>
-                          <div className="text-xs text-muted-foreground">
+                        <td className="py-3 pr-2 min-w-0">
+                          <div className="font-medium break-words">{it.name}</div>
+                          <div className="text-xs text-muted-foreground break-words">
                             SKU {it.sku}{it.size ? ` · ${it.size}` : ""}{it.color ? ` · ${it.color}` : ""}
                           </div>
                         </td>
                         <td className="py-3 text-right">{it.quantity}</td>
-                        <td className="py-3 text-right">{fmtBRL(it.price)}</td>
-                        <td className="py-3 text-right font-medium">{fmtBRL(it.price * it.quantity)}</td>
+                        <td className="py-3 text-right whitespace-nowrap">{fmtBRL(it.price)}</td>
+                        <td className="py-3 text-right font-medium whitespace-nowrap">{fmtBRL(it.price * it.quantity)}</td>
                       </tr>
                     ))}
                   </tbody>

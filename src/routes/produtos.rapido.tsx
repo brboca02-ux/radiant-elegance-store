@@ -199,7 +199,7 @@ function QuickAddPage() {
 
   return (
     <AdminShell active="produtos" tabs={PRODUCTS_TABS}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
             <Link to="/produtos" className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
@@ -212,7 +212,7 @@ function QuickAddPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {/* Left: Photos */}
           <div className="space-y-6">
             <div className="rounded-2xl border border-border bg-background p-5">
@@ -229,7 +229,7 @@ function QuickAddPage() {
                     <img src={img.preview} alt="" className="w-full h-full object-cover" />
                     <button 
                       onClick={() => removeImage(img.id)}
-                      className="absolute top-1 right-1 p-1 bg-black/60 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute top-1 right-1 p-1 bg-black/60 text-white rounded-full opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
                     >
                       <CloseIcon className="h-3 w-3" />
                     </button>

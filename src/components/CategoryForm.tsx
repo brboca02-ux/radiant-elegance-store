@@ -74,8 +74,8 @@ export function CategoryForm({ categoryId }: { categoryId?: string }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div className="xl:col-span-2 space-y-6">
             <Card title="Informações">
               <Field label="Nome">
                 <input value={data.name} onChange={(e) => set("name", e.target.value)} className={input} />
