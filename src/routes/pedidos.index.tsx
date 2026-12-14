@@ -311,7 +311,7 @@ function OrdersListPage() {
 
 
         {/* Tabela desktop */}
-        <div className="hidden md:block rounded-xl border border-border bg-background overflow-hidden">
+        <div className="hidden md:block rounded-xl border border-border bg-background overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/40 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>

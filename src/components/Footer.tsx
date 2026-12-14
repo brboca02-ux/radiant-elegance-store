@@ -4,14 +4,14 @@ import { NewsletterCapture } from "@/components/NewsletterCapture";
 import { STORE_INFO, buildWhatsAppLink } from "@/lib/shopify";
 
 const COL_TITLE = "text-[11px] tracking-[0.3em] uppercase mb-5 text-foreground/60";
-const LINK = "inline-flex items-center min-h-11 py-2 text-sm text-foreground/75 hover:text-background transition";
+const LINK = "inline-flex items-center min-h-11 py-2 text-sm text-foreground/75 hover:text-gold transition";
 
 export function Footer() {
   return (
     <footer className="bg-background text-foreground mt-16 md:mt-24">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-12 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-12 md:py-16 lg:py-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-10 lg:gap-12">
         {/* Brand + Newsletter */}
-        <div className="lg:col-span-2">
+        <div className="sm:col-span-2 md:col-span-3 lg:col-span-2">
           <div className="flex flex-col gap-4">
             <span className="font-display font-bold text-2xl tracking-tight text-gold">
               &nbsp;
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-background/10 py-6 text-center text-xs text-foreground/55 px-6">
+      <div className="border-t border-background/10 py-6 pb-20 lg:pb-6 text-center text-xs text-foreground/55 px-6">
         <p>
           J&S Store · CNPJ 00.000.000/0001-00 · {STORE_INFO.street}, {STORE_INFO.city}/{STORE_INFO.region} · CEP {STORE_INFO.postalCode}
         </p>

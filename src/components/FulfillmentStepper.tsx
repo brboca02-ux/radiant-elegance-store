@@ -29,8 +29,7 @@ export function FulfillmentStepper({
   return (
     <ol
       aria-label="Etapas de entrega do pedido"
-      className="grid gap-2 sm:gap-4"
-      style={{ gridTemplateColumns: `repeat(${FULFILLMENT_FLOW.length}, minmax(0, 1fr))` }}
+      className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-3 md:gap-4"
     >
       {FULFILLMENT_FLOW.map((stage, i) => {
         const done = paid && currentIdx >= i;

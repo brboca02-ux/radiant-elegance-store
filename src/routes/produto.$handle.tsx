@@ -332,8 +332,8 @@ function ProductPage() {
           <li className="text-foreground truncate max-w-[60vw]" aria-current="page">{data.title}</li>
         </ol>
       </nav>
-      <div className="max-w-[1400px] mx-auto w-full overflow-x-hidden px-4 sm:px-6 lg:px-10 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-        <div className="relative -mx-4 sm:mx-0 min-w-0 group/carousel lg:col-start-1 lg:row-start-1">
+      <div className="max-w-[1400px] mx-auto w-full overflow-x-hidden px-4 sm:px-6 lg:px-10 py-6 md:py-10 lg:py-12 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12">
+        <div className="relative -mx-4 sm:mx-0 min-w-0 group/carousel md:col-start-1 md:row-start-1">
           <div
             ref={scrollerRef}
             onScroll={(e) => {
@@ -444,7 +444,7 @@ function ProductPage() {
         </div>
 
         {images.length > 1 && (
-          <div className="lg:col-start-1 lg:row-start-2 -mt-4 lg:-mt-6 px-4 sm:px-0">
+          <div className="md:col-start-1 md:row-start-2 -mt-2 md:-mt-4 lg:-mt-6 px-4 sm:px-0">
             <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {images.map((img, i) => {
                 const active = i === carouselIdx;
@@ -481,7 +481,7 @@ function ProductPage() {
 
 
 
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-32 lg:self-start">
+        <div className="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-28 lg:top-32 md:self-start">
           <span className="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">J&S Store</span>
           <h1 className="font-display font-extrabold text-3xl md:text-4xl mt-3">{data.title}</h1>
           <div className="mt-4">

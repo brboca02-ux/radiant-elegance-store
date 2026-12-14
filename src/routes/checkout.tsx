@@ -461,7 +461,7 @@ function CheckoutPage() {
         {/* Progresso do checkout */}
         <ol
           aria-label="Etapas do checkout"
-          className="mt-6 grid grid-cols-4 gap-2 sm:gap-3"
+          className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3"
         >
           {[
             { label: "Identificação", done: stepIdentDone },

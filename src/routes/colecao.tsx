@@ -105,7 +105,7 @@ function ColecaoPage() {
           )}
         </ol>
       </nav>
-      <div className="bg-background py-16 border-b border-border">
+      <div className="bg-background py-10 md:py-16 border-b border-border">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
           <span className="eyebrow">{eyebrow}</span>
           <h1 className="font-display text-4xl md:text-6xl mt-3">{h1}</h1>
@@ -149,7 +149,7 @@ function ColecaoPage() {
 
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-12">
         <h2 className="sr-only">Produtos</h2>
-        <ProductGrid query={query} first={48} columns={{ mobile: 2, tablet: 3, lg: 5, desktop: 6 }} />
+        <ProductGrid query={query} first={48} columns={{ mobile: 2, tablet: 3, lg: 4, desktop: 6 }} />
       </div>
     </div>
   );

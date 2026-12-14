@@ -131,8 +131,10 @@ export function ProductGrid({
       MD_COL_MAP[tablet] ?? "md:grid-cols-3",
       LG_COL_MAP[lg] ?? "lg:grid-cols-4",
       XL_COL_MAP[desktop] ?? "xl:grid-cols-4",
-      "2xl:grid-cols-6",
-    ].join(" ");
+      desktop >= 6 ? "2xl:grid-cols-6" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
   }, [columns]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!loaded && loading) {

@@ -53,7 +53,7 @@ export function HomeHero() {
             MODA PARA O<br />SEU DIA A DIA.
           </h1>
           
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center pb-6 md:pb-12">
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center pb-6 md:pb-10 lg:pb-12">
             <div className="max-w-2xl w-full px-6 text-center">
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
                 <Button
@@ -149,7 +149,7 @@ export function CategoriesSection() {
               key={c.label}
               to="/colecao"
               search={{ c: c.q }}
-              className="group relative h-[180px] md:h-[240px] overflow-hidden bg-secondary shadow-lg"
+              className="group relative h-[180px] sm:h-[220px] md:h-[260px] lg:h-[280px] overflow-hidden bg-secondary shadow-lg"
             >
               <picture>
                 <source srcSet={`${media[c.mediaKey] ?? c.img}?width=600&format=webp`} type="image/webp" />
@@ -211,7 +211,7 @@ export function BestSellersSection() {
     <section className="section-compact bg-background">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionHeader kicker="Os queridinhos da loja" title="Mais Vendidos" subtitle="As peças preferidas pelas clientes da J&S Store." link={{ to: "/colecao", label: "Ver todos", c: "mais-vendidos" }} />
-        <ProductGrid sortKey="BEST_SELLING" first={12} columns={{ mobile: 2, tablet: 3, lg: 5, desktop: 6 }} />
+        <ProductGrid sortKey="BEST_SELLING" first={12} columns={{ mobile: 2, tablet: 3, lg: 4, desktop: 6 }} />
       </div>
     </section>
   );
@@ -222,7 +222,7 @@ export function LaunchSection() {
     <section id="colecao" className="section-compact bg-background">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionHeader kicker="Acabou de chegar" title="Novidades" link={{ to: "/colecao", label: "Ver coleção", c: "novidades" }} />
-        <ProductGrid sortKey="CREATED_AT" reverse first={12} columns={{ mobile: 2, tablet: 3, lg: 5, desktop: 6 }} />
+        <ProductGrid sortKey="CREATED_AT" reverse first={12} columns={{ mobile: 2, tablet: 3, lg: 4, desktop: 6 }} />
       </div>
     </section>
   );
@@ -233,7 +233,7 @@ export function RecebidosHomeSection() {
     <section className="section-compact bg-background">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <SectionHeader kicker="Esta semana" title="Recebidos da Semana" link={{ to: "/colecao", label: "Ver lançamentos", c: "recebidos-da-semana" }} />
-        <ProductGrid sortKey="CREATED_AT" reverse first={5} columns={{ mobile: 2, tablet: 3, desktop: 5 }} excludeShowcase />
+        <ProductGrid sortKey="CREATED_AT" reverse first={6} columns={{ mobile: 2, tablet: 3, lg: 3, desktop: 6 }} excludeShowcase />
       </div>
     </section>
   );
@@ -315,7 +315,7 @@ export function LojaFisicaSection() {
 export function DifferentialsSection() {
   return (
     <section className="section-compact bg-background border-y border-border">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
         {diferenciais.map(({ i: Icon, t, d }) => (
           <div key={t} className="flex items-start gap-3">
             <Icon className="h-5 w-5 text-foreground shrink-0 mt-0.5" strokeWidth={1.5} />

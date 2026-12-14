@@ -112,13 +112,23 @@ export function Header() {
     setMobileSearch(false);
   }, [pathname]);
 
-     useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      // fechar menu/gaveta se necessário
+  useEffect(() => {
+    const handleOutside = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveMenu(null);
+      }
     };
-    document.addEventListener("mousedown", handleOutside);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveMenu(null);
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("keydown", handleKey);
     return () => {
-      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
     };
   }, []);
 
@@ -156,19 +166,20 @@ export function Header() {
             STORE
           </span>
         </Link>
-        <div className="hidden md:flex flex-1 max-w-md">
+        <div className="hidden md:flex flex-1 max-w-xs lg:max-w-md">
           <SearchBox variant="dark" />
         </div>
-        <div className="flex items-center gap-1 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-3 lg:gap-4">
           <a
             href={buildWhatsAppLink("Olá! Vim pelo site da J&S Store e gostaria de ajuda.")}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
             onClick={() => track.whatsappClick("header")}
-            className="hidden lg:inline-flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:opacity-90 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-green-500/20"
+            className="hidden md:inline-flex items-center justify-center gap-2 bg-[#25D366] text-white px-3 py-2.5 lg:px-5 rounded-full text-sm font-bold hover:opacity-90 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-green-500/20"
           >
-            <MessageCircle className="h-4 w-4 fill-current" /> WHATSAPP
+            <MessageCircle className="h-4 w-4 fill-current shrink-0" />
+            <span className="hidden lg:inline">WHATSAPP</span>
           </a>
 
           <button aria-label="Buscar" onClick={() => setMobileSearch((v) => !v)} className="md:hidden tap-target flex items-center justify-center text-gold">
@@ -186,12 +197,13 @@ export function Header() {
 
       {/* Desktop nav with mega menu */}
       <div ref={navRef} className="hidden md:block relative">
-        <nav className="flex items-center justify-center gap-6 lg:gap-8 pb-3 text-sm font-medium text-foreground">
+        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 lg:gap-x-8 pb-3 px-4 text-xs lg:text-sm font-medium text-foreground">
           {MENUS.map((m) => (
             <button
               key={m.key}
-              onMouseEnter={() => setActiveMenu(m.key)}
-              onFocus={() => setActiveMenu(m.key)}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setActiveMenu(m.key);
+              }}
               onClick={() => setActiveMenu((v) => (v === m.key ? null : m.key))}
               aria-expanded={activeMenu === m.key}
               aria-haspopup="true"
@@ -223,9 +235,9 @@ export function Header() {
             className="absolute left-0 right-0 top-full z-50 animate-fade-in"
           >
             <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
-              <div className="bg-background border border-gold/20 rounded-2xl shadow-2xl p-8 grid grid-cols-12 gap-8">
+              <div className="bg-background border border-gold/20 rounded-2xl shadow-2xl p-6 lg:p-8 grid grid-cols-12 gap-6 lg:gap-8 max-h-[calc(100vh-9rem)] overflow-y-auto">
                 {MENUS.find((m) => m.key === activeMenu)!.content.columns.map((col) => (
-                  <div key={col.title} className="col-span-12 sm:col-span-4 lg:col-span-3">
+                  <div key={col.title} className="col-span-12 md:col-span-4 lg:col-span-3">
                     <h2 className="text-xs font-bold uppercase tracking-wider text-foreground/60 mb-3">
                       {col.title}
                     </h2>
@@ -248,7 +260,7 @@ export function Header() {
                   </div>
                 ))}
                 {MENUS.find((m) => m.key === activeMenu)!.content.promo && (
-                  <div className="col-span-12 lg:col-span-3 lg:col-start-10">
+                  <div className="col-span-12 md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10">
                     {(() => {
                       const p = MENUS.find((m) => m.key === activeMenu)!.content.promo!;
                       return (

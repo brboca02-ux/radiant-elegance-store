@@ -89,7 +89,7 @@ export function RelatedProducts({
             {recommended.map((p) => (
               <div
                 key={p.node.id}
-                className="shrink-0 snap-start flex basis-[70%] sm:basis-[calc((100%-3rem)/3)]"
+                className="shrink-0 snap-start flex basis-[72%] sm:basis-[calc((100%-1.5rem)/2)] md:basis-[calc((100%-3rem)/3)] lg:basis-[calc((100%-4.5rem)/4)]"
               >
                 <ProductCard product={p} />
               </div>
