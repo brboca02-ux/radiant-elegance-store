@@ -4,7 +4,7 @@ import { PRODUCTS_QUERY, storefrontApiRequest, type ShopifyProduct } from "@/lib
 import { useProductsStore } from "@/stores/productsStore";
 import { productToShopify } from "@/lib/mockProducts";
 import { ProductCard } from "./ProductCard";
-import { resolveCollection } from "@/lib/collections";
+import { matchesProductQuery, resolveCollection } from "@/lib/collections";
 
 
 interface FetchOpts {
@@ -36,6 +36,8 @@ export function ProductGrid({
   query, first = 12, sortKey, reverse, emptyHint = true, size = "default",
   columns = { mobile: 2, lg: 5 },
   excludeShowcase = false,
+  sizeFilter,
+  textFilter,
 }: { 
   query?: string; 
   first?: number; 
@@ -46,6 +48,8 @@ export function ProductGrid({
   columns?: { mobile?: number; tablet?: number; desktop?: number; lg?: number };
   /** Quando true, exclui produtos marcados como showcase (já exibidos no carrossel). */
   excludeShowcase?: boolean;
+  sizeFilter?: string;
+  textFilter?: string;
 }) {
   // Fonte primária: Supabase (via store). Reativo: re-renderiza ao hidratar/CRUD.
   const products = useProductsStore((s) => s.products);
@@ -78,11 +82,23 @@ export function ProductGrid({
     } else if (collection === "recent") {
       filtered = [...active].sort((a, b) => b.created_at.localeCompare(a.created_at));
     } else if (q) {
-      filtered = active.filter(
+      filtered = active.filter((p) => matchesProductQuery(p, q));
+    }
+
+    const tf = (textFilter ?? "").trim().toLowerCase();
+    if (tf) {
+      filtered = filtered.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.category_id.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q),
+          p.name.toLowerCase().includes(tf) ||
+          p.description.toLowerCase().includes(tf) ||
+          p.variants.some((v) => v.color?.toLowerCase().includes(tf)),
+      );
+    }
+
+    if (sizeFilter) {
+      const sf = sizeFilter.trim().toLowerCase();
+      filtered = filtered.filter((p) =>
+        p.variants.some((v) => v.size.trim().toLowerCase() === sf && v.stock > 0),
       );
     }
 
@@ -90,7 +106,7 @@ export function ProductGrid({
       if (sortKey === "CREATED_AT") {
         filtered = [...filtered].sort((a, b) => (reverse ? b.created_at.localeCompare(a.created_at) : a.created_at.localeCompare(b.created_at)));
       } else if (sortKey === "PRICE") {
-        filtered = [...filtered].sort((a, b) => (reverse ? b.price - a.price : a.price - b.price));
+        filtered = [...filtered].sort((a, b) => (reverse ? (b.sale_price ?? b.price) - (a.sale_price ?? a.price) : (a.sale_price ?? a.price) - (b.sale_price ?? b.price)));
       } else if (sortKey === "TITLE") {
         filtered = [...filtered].sort((a, b) => (reverse ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name)));
       }
@@ -98,8 +114,9 @@ export function ProductGrid({
 
     const fromSupabase = filtered.slice(0, first).map(productToShopify);
     if (fromSupabase.length > 0) return fromSupabase;
+    if (tf || sizeFilter) return [];
     return shopifyData ?? [];
-  }, [products, query, first, sortKey, reverse, shopifyData, excludeShowcase]);
+  }, [products, query, first, sortKey, reverse, shopifyData, excludeShowcase, sizeFilter, textFilter]);
 
 
   // Mapa estático de classes para evitar que o Tailwind purgue classes geradas dinamicamente.

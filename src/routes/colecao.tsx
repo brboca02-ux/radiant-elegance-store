@@ -133,6 +133,12 @@ function ColecaoPage() {
               {cat.name}
             </Link>
           ))}
+          <Link to="/plus-size-masculino" className={chip(safe === "plus-size-masculino")}>
+            Plus Size Masculino
+          </Link>
+          <Link to="/plus-size-feminino" className={chip(safe === "plus-size-feminino")}>
+            Plus Size Feminino
+          </Link>
           {COLLECTION_CHIPS.map((col) => (
             <Link
               key={col.id}

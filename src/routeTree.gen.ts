@@ -15,7 +15,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ColecaoRouteImport } from './routes/colecao'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FemininoRouteImport } from './routes/feminino'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MasculinoRouteImport } from './routes/masculino'
+import { Route as PlusSizeFemininoRouteImport } from './routes/plus-size-feminino'
+import { Route as PlusSizeMasculinoRouteImport } from './routes/plus-size-masculino'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -73,9 +77,29 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FemininoRoute = FemininoRouteImport.update({
+  id: '/feminino',
+  path: '/feminino',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasculinoRoute = MasculinoRouteImport.update({
+  id: '/masculino',
+  path: '/masculino',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlusSizeFemininoRoute = PlusSizeFemininoRouteImport.update({
+  id: '/plus-size-feminino',
+  path: '/plus-size-feminino',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlusSizeMasculinoRoute = PlusSizeMasculinoRouteImport.update({
+  id: '/plus-size-masculino',
+  path: '/plus-size-masculino',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -224,7 +248,11 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/colecao': typeof ColecaoRoute
   '/dashboard': typeof DashboardRoute
+  '/feminino': typeof FemininoRoute
   '/login': typeof LoginRoute
+  '/masculino': typeof MasculinoRoute
+  '/plus-size-feminino': typeof PlusSizeFemininoRoute
+  '/plus-size-masculino': typeof PlusSizeMasculinoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -259,7 +287,11 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/colecao': typeof ColecaoRoute
   '/dashboard': typeof DashboardRoute
+  '/feminino': typeof FemininoRoute
   '/login': typeof LoginRoute
+  '/masculino': typeof MasculinoRoute
+  '/plus-size-feminino': typeof PlusSizeFemininoRoute
+  '/plus-size-masculino': typeof PlusSizeMasculinoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -296,7 +328,11 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/colecao': typeof ColecaoRoute
   '/dashboard': typeof DashboardRoute
+  '/feminino': typeof FemininoRoute
   '/login': typeof LoginRoute
+  '/masculino': typeof MasculinoRoute
+  '/plus-size-feminino': typeof PlusSizeFemininoRoute
+  '/plus-size-masculino': typeof PlusSizeMasculinoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -333,7 +369,11 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/colecao'
     | '/dashboard'
+    | '/feminino'
     | '/login'
+    | '/masculino'
+    | '/plus-size-feminino'
+    | '/plus-size-masculino'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
@@ -368,7 +408,11 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/colecao'
     | '/dashboard'
+    | '/feminino'
     | '/login'
+    | '/masculino'
+    | '/plus-size-feminino'
+    | '/plus-size-masculino'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
@@ -404,7 +448,11 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/colecao'
     | '/dashboard'
+    | '/feminino'
     | '/login'
+    | '/masculino'
+    | '/plus-size-feminino'
+    | '/plus-size-masculino'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
@@ -441,7 +489,11 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ColecaoRoute: typeof ColecaoRoute
   DashboardRoute: typeof DashboardRoute
+  FemininoRoute: typeof FemininoRoute
   LoginRoute: typeof LoginRoute
+  MasculinoRoute: typeof MasculinoRoute
+  PlusSizeFemininoRoute: typeof PlusSizeFemininoRoute
+  PlusSizeMasculinoRoute: typeof PlusSizeMasculinoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
@@ -514,11 +566,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feminino': {
+      id: '/feminino'
+      path: '/feminino'
+      fullPath: '/feminino'
+      preLoaderRoute: typeof FemininoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masculino': {
+      id: '/masculino'
+      path: '/masculino'
+      fullPath: '/masculino'
+      preLoaderRoute: typeof MasculinoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plus-size-feminino': {
+      id: '/plus-size-feminino'
+      path: '/plus-size-feminino'
+      fullPath: '/plus-size-feminino'
+      preLoaderRoute: typeof PlusSizeFemininoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plus-size-masculino': {
+      id: '/plus-size-masculino'
+      path: '/plus-size-masculino'
+      fullPath: '/plus-size-masculino'
+      preLoaderRoute: typeof PlusSizeMasculinoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -731,7 +811,11 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ColecaoRoute: ColecaoRoute,
   DashboardRoute: DashboardRoute,
+  FemininoRoute: FemininoRoute,
   LoginRoute: LoginRoute,
+  MasculinoRoute: MasculinoRoute,
+  PlusSizeFemininoRoute: PlusSizeFemininoRoute,
+  PlusSizeMasculinoRoute: PlusSizeMasculinoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,

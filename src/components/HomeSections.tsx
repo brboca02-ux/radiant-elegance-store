@@ -5,7 +5,7 @@ import catMasculino from "@/assets/cat-masculino.webp.asset.json";
 import { useSiteMedia, type SiteMediaKey } from "@/lib/api/siteMedia";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/ProductGrid";
-import { Truck, RefreshCcw, ShieldCheck, MessageCircle, MapPin, Clock, Instagram } from "lucide-react";
+import { Truck, RefreshCcw, ShieldCheck, MessageCircle, MapPin, Clock, Instagram, Shirt, Crown } from "lucide-react";
 import { buildWhatsAppLink, STORE_INFO } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 
@@ -27,6 +27,23 @@ const diferenciais = [
   { i: MessageCircle, t: "Atendimento humanizado", d: "Consultoras dedicadas" },
 ];
 
+function DressIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M9 3 7.5 8.5 9.5 11 5.5 21h13l-4-10 2-2.5L15 3c-.7 1.1-1.7 1.6-3 1.6S9.7 4.1 9 3Z" />
+    </svg>
+  );
+}
+
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden">
@@ -36,7 +53,7 @@ export function HomeHero() {
           Moda Masculina e Feminina em Joinville — Curadoria J&S Store
         </h1>
 
-        <div className="relative w-full overflow-hidden flex items-center justify-center sm:aspect-video lg:aspect-[21/9] h-auto">
+        <div className="relative w-full overflow-hidden flex items-center justify-center min-h-[290px] sm:min-h-0 sm:aspect-video lg:aspect-[21/9] h-auto">
           <img
             src={heroCouple.url}
             alt="J&S Store — Moda Masculina e Feminina"
@@ -46,31 +63,51 @@ export function HomeHero() {
             className="w-full h-full object-cover sm:object-cover sm:object-center opacity-90 transition-transform duration-[2000ms] hover:scale-105"
           />
           {/* Overlay escuro estratégico reforçado na base para legibilidade dos botões */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
           
           {/* Desktop SEO H1 */}
           <h1 className="sr-only sm:not-sr-only sm:absolute sm:left-10 sm:top-1/3 sm:max-w-xl sm:text-5xl lg:text-7xl sm:font-bold sm:tracking-tighter sm:text-white sm:leading-[0.9] hidden">
             MODA PARA O<br />SEU DIA A DIA.
           </h1>
           
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center pb-6 md:pb-10 lg:pb-12">
-            <div className="max-w-2xl w-full px-6 text-center">
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
-                <Button
-                  size="xl"
-                  className="bg-gold hover:bg-gold/90 text-primary-foreground rounded-none px-8 lg:px-12 font-semibold shadow-xl h-12 sm:h-12 text-xs tracking-widest uppercase"
-                  asChild
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-center pb-4 sm:pb-6 md:pb-8 lg:pb-14">
+            <div className="max-w-4xl w-full px-3 sm:px-6 text-center">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 lg:gap-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
+                <Link
+                  to="/masculino"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 min-h-12 sm:min-h-[52px] px-3 sm:px-4 py-2 bg-black/85 hover:bg-black border border-gold/65 hover:border-gold text-white text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase shadow-xl transition-all"
                 >
-                  <Link to="/colecao" search={{ c: "feminino" }}>Comprar Feminino</Link>
-                </Button>
-                <Button
-                  size="xl"
-                  variant="outline"
-                  className="bg-transparent border-white/40 text-white hover:bg-white hover:text-black rounded-none px-8 lg:px-12 font-semibold shadow-xl h-12 sm:h-12 transition-all text-xs tracking-widest uppercase"
-                  asChild
+                  <Shirt className="h-4 w-4 shrink-0 text-white/90" strokeWidth={1.6} />
+                  <span>Masculino</span>
+                </Link>
+                <Link
+                  to="/feminino"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 min-h-12 sm:min-h-[52px] px-3 sm:px-4 py-2 bg-black/85 hover:bg-black border border-gold/65 hover:border-gold text-white text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase shadow-xl transition-all"
                 >
-                  <Link to="/colecao" search={{ c: "masculino" }}>Comprar Masculino</Link>
-                </Button>
+                  <DressIcon className="h-4 w-4 shrink-0 text-white/90" />
+                  <span>Feminino</span>
+                </Link>
+                <Link
+                  to="/plus-size-masculino"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 min-h-12 sm:min-h-[52px] px-2.5 sm:px-4 py-2 bg-gold hover:bg-gold/90 border border-gold text-primary-foreground text-[10px] sm:text-[11px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase shadow-xl transition-all leading-tight"
+                >
+                  <Crown className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+                  <span>Plus Size<br />Masculino</span>
+                </Link>
+                <Link
+                  to="/plus-size-feminino"
+                  className="inline-flex items-center justify-center gap-2 sm:gap-2.5 min-h-12 sm:min-h-[52px] px-2.5 sm:px-4 py-2 bg-gold hover:bg-gold/90 border border-gold text-primary-foreground text-[10px] sm:text-[11px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase shadow-xl transition-all leading-tight"
+                >
+                  <Crown className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+                  <span>Plus Size<br />Feminino</span>
+                </Link>
+              </div>
+              <div className="mt-3 sm:mt-4 flex items-center justify-center gap-3 sm:gap-4">
+                <span className="h-px flex-1 max-w-[40px] sm:max-w-[110px] bg-gold/45" />
+                <p className="text-[9px] sm:text-[11px] tracking-[0.24em] sm:tracking-[0.34em] uppercase text-gold/90 font-medium whitespace-nowrap">
+                  Estilo em todas as versões
+                </p>
+                <span className="h-px flex-1 max-w-[40px] sm:max-w-[110px] bg-gold/45" />
               </div>
             </div>
           </div>

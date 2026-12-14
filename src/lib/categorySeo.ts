@@ -37,6 +37,28 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     intro: "",
     keywords: ["moda masculina joinville", "camisa polo importada", "camiseta peruana", "bermuda de sarja"],
   },
+  "plus-size-masculino": {
+    id: "plus-size-masculino",
+    name: "Plus Size Masculino",
+    title: "Moda Plus Size Masculina em Joinville — G1 ao G3 e 50 ao 56 | J&S Store",
+    description:
+      "Moda Plus Size Masculina na J&S Store: camisas polo, camisetas, bermudas e calças do G1 ao G3 e 50 ao 56 em Joinville com envio para todo o Brasil.",
+    h1: "Plus Size Masculino",
+    eyebrow: "Estilo em todas as versões",
+    intro: "Peças masculinas selecionadas do G1 ao G3 e numeração 50 ao 56 com caimento impecável e conforto.",
+    keywords: ["plus size masculino joinville", "camisa polo plus size", "calça plus size masculina", "bermuda plus size"],
+  },
+  "plus-size-feminino": {
+    id: "plus-size-feminino",
+    name: "Plus Size Feminino",
+    title: "Moda Plus Size Feminina em Joinville — J&S Store",
+    description:
+      "Moda Plus Size Feminina na J&S Store: shorts, calças e peças exclusivas com caimento confortável e elegante em Joinville/SC.",
+    h1: "Plus Size Feminino",
+    eyebrow: "Estilo em todas as versões",
+    intro: "Curadoria feminina Plus Size pensada para valorizar cada detalhe com sofisticação e conforto.",
+    keywords: ["plus size feminino joinville", "roupa plus size feminina", "shorts plus size feminino"],
+  },
   promocoes: {
     id: "promocoes",
     name: "Promoções",
