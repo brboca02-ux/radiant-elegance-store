@@ -293,15 +293,17 @@ function AppShell() {
     );
   }
 
+  const isCheckout = pathname.startsWith("/checkout");
+
   return (
     <>
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="min-h-[60vh] pb-24 lg:pb-0">
+      <main id="conteudo" tabIndex={-1} className="min-h-[60vh]">
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      {!isCheckout && <WhatsAppFloat />}
       <LeadPopup />
       <Toaster position="top-center" />
     </>

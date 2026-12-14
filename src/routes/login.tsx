@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -86,9 +86,12 @@ function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <div className="w-full max-w-md bg-background border border-border rounded-xl shadow-lg p-8">
-        <div className="flex justify-center mb-6" aria-label="J&S Store">
-          <span className="font-display font-bold text-3xl tracking-tight text-gold">
-            &nbsp;
+        <div className="flex flex-col items-center justify-center mb-6" aria-label="J&S Store">
+          <span className="font-display font-bold text-3xl tracking-[0.1em] text-gold leading-none">
+            J&amp;S
+          </span>
+          <span className="text-[8px] tracking-[0.35em] uppercase text-silver font-medium mt-0.5">
+            STORE
           </span>
         </div>
         <h1 className="text-center text-lg font-semibold mb-1">
@@ -112,7 +115,7 @@ function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="voce@exemplo.com"
-              className="mt-1"
+              className="mt-1 h-11"
               autoComplete="email"
             />
           </div>
@@ -128,12 +131,12 @@ function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1"
+                className="mt-1 h-11"
                 autoComplete="current-password"
               />
             </div>
           )}
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" className="w-full h-11" disabled={submitting}>
             {submitting ? "Aguarde..." : forgot ? "Enviar link" : "Entrar"}
           </Button>
           <button
@@ -155,7 +158,7 @@ function LoginPage() {
             <Button
               type="button"
               variant="outline"
-              className="w-full"
+              className="w-full h-11"
               onClick={handleGoogle}
               disabled={submitting}
             >
@@ -167,6 +170,12 @@ function LoginPage() {
         <p className="mt-6 text-center text-[11px] text-muted-foreground">
           Acesso restrito. Usuários são cadastrados pela administração.
         </p>
+        <Link
+          to="/"
+          className="mt-3 inline-flex items-center justify-center w-full min-h-11 text-xs text-primary hover:underline"
+        >
+          ← Voltar para a loja
+        </Link>
       </div>
     </div>
   );

@@ -39,17 +39,17 @@ export function CartDrawer() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button className="relative p-2 hover:opacity-70 transition" aria-label="Sacola">
+        <button className="relative tap-target hover:opacity-70 transition" aria-label="Sacola">
           <ShoppingBag className="h-5 w-5" strokeWidth={1.25} />
           {totalItems > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 bg-foreground text-background text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-medium">
+            <span className="absolute top-1 right-1 bg-foreground text-background text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-medium">
               {totalItems}
             </span>
           )}
         </button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md flex flex-col bg-background border-l">
-        <SheetHeader>
+        <SheetHeader className="text-left">
           <SheetTitle className="font-display text-2xl font-normal tracking-tight">Sua Sacola</SheetTitle>
           <span className="gold-rule mt-2" />
         </SheetHeader>
@@ -77,15 +77,15 @@ export function CartDrawer() {
                       </div>
                       <div className="flex items-center justify-between mt-3">
                         <div className="flex items-center border border-border">
-                          <button className="p-1.5 hover:bg-secondary" onClick={() => updateQuantity(item.variantId, item.quantity - 1)} aria-label="Diminuir">
-                            <Minus className="h-3 w-3" />
+                          <button className="min-h-11 min-w-11 flex items-center justify-center hover:bg-secondary" onClick={() => updateQuantity(item.variantId, item.quantity - 1)} aria-label="Diminuir">
+                            <Minus className="h-3.5 w-3.5" />
                           </button>
                           <span className="w-8 text-center text-sm">{item.quantity}</span>
-                          <button className="p-1.5 hover:bg-secondary" onClick={() => updateQuantity(item.variantId, item.quantity + 1)} aria-label="Aumentar">
-                            <Plus className="h-3 w-3" />
+                          <button className="min-h-11 min-w-11 flex items-center justify-center hover:bg-secondary" onClick={() => updateQuantity(item.variantId, item.quantity + 1)} aria-label="Aumentar">
+                            <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground" aria-label="Remover">
+                        <button onClick={() => removeItem(item.variantId)} className="min-h-11 min-w-11 -mr-2 flex items-center justify-center text-muted-foreground hover:text-foreground" aria-label="Remover">
                           <Trash2 className="h-4 w-4" strokeWidth={1.25} />
                         </button>
                       </div>

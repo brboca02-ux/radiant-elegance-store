@@ -16,7 +16,6 @@ import { createInfinitPayLink } from "@/lib/integrations/infinitpay.functions";
 import { validateCoupon, calculateDiscount, type Coupon } from "@/lib/coupons";
 import { Ticket, X as CloseIcon } from "lucide-react";
 import { upsertAbandonedCart } from "@/lib/api/abandoned";
-import { DevBanner } from "@/components/DevBanner";
 
 const DRAFT_KEY = "md_checkout_draft_v1";
 
@@ -451,10 +450,6 @@ function CheckoutPage() {
   return (
     <div className="bg-background min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
-         {/* ⚠️ AVISO DE AMBIENTE DE TESTES / DEV */}
-         <div className="mb-6">
-          <DevBanner mode="card" />
-        </div>
         <h1 className="font-display text-3xl md:text-4xl tracking-tight">Finalizar Compra</h1>
         <p className="text-sm text-muted-foreground mt-1">Preencha seus dados para concluir o pedido.</p>
 
@@ -463,26 +458,41 @@ function CheckoutPage() {
           aria-label="Etapas do checkout"
           className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3"
         >
-          {[
-            { label: "Identificação", done: stepIdentDone },
-            { label: "Endereço", done: stepAddrDone },
-            { label: "Frete", done: stepShipDone },
-            { label: "Pagamento", done: stepPayDone },
-          ].map((s, i) => (
-            <li key={s.label} className="flex items-center gap-2 min-w-0">
-              <span
-                aria-hidden="true"
-                className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
-                  s.done ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
-                }`}
-              >
-                {s.done ? <Check className="h-3.5 w-3.5" /> : i + 1}
-              </span>
-              <span className={`text-[11px] sm:text-xs truncate ${s.done ? "text-foreground font-medium" : "text-muted-foreground"}`}>
-                {s.label}
-              </span>
-            </li>
-          ))}
+          {(() => {
+            const steps = [
+              { label: "Identificação", done: stepIdentDone },
+              { label: "Endereço", done: stepAddrDone },
+              { label: "Frete", done: stepShipDone },
+              { label: "Pagamento", done: stepPayDone },
+            ];
+            const activeIdx = steps.findIndex((x) => !x.done);
+            return steps.map((s, i) => {
+              const isCurrent = i === activeIdx;
+              return (
+                <li key={s.label} className="flex items-center gap-2 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                      s.done
+                        ? "bg-primary text-primary-foreground"
+                        : isCurrent
+                          ? "bg-primary/15 text-primary ring-2 ring-primary/60"
+                          : "bg-secondary text-muted-foreground"
+                    }`}
+                  >
+                    {s.done ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                  </span>
+                  <span
+                    className={`text-[11px] sm:text-xs truncate ${
+                      s.done || isCurrent ? "text-foreground font-semibold" : "text-muted-foreground"
+                    }`}
+                  >
+                    {s.label}
+                  </span>
+                </li>
+              );
+            });
+          })()}
         </ol>
 
         <fieldset disabled={submitting} className="grid lg:grid-cols-[1fr_380px] gap-8 mt-8 disabled:opacity-70 border-0 p-0 m-0">
@@ -637,11 +647,13 @@ function CheckoutPage() {
                 <Row
                   label="Frete"
                   value={
-                    selectedQuote?.code === "cotacao"
-                      ? "A consultar"
-                      : shippingCost === 0
-                        ? "Grátis"
-                        : formatPrice(shippingCost, "BRL")
+                    !shippingCode
+                      ? "Informe o CEP"
+                      : selectedQuote?.code === "cotacao"
+                        ? "A consultar"
+                        : shippingCost === 0
+                          ? "Grátis"
+                          : formatPrice(shippingCost, "BRL")
                   }
                   muted={!shippingCode}
                 />
@@ -669,12 +681,13 @@ function CheckoutPage() {
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     placeholder="Cupom de desconto"
-                    className="flex-1 h-9 px-3 rounded border border-border bg-background text-xs outline-none focus:ring-1 focus:ring-primary"
+                    aria-label="Cupom de desconto"
+                    className="flex-1 min-w-0 h-11 px-3 rounded border border-border bg-background text-sm outline-none focus:ring-1 focus:ring-primary"
                   />
                   <button
                     onClick={handleApplyCoupon}
                     disabled={validatingCoupon || !couponCode}
-                    className="h-9 px-4 bg-secondary text-foreground text-[10px] uppercase font-bold rounded hover:bg-secondary/80 disabled:opacity-50"
+                    className="h-11 px-4 bg-primary text-primary-foreground text-xs uppercase tracking-wider font-bold rounded hover:bg-primary/90 disabled:opacity-60"
                   >
                     {validatingCoupon ? <Loader2 className="h-3 w-3 animate-spin" /> : "Aplicar"}
                   </button>
@@ -721,7 +734,7 @@ function CheckoutPage() {
   );
 }
 
-const inp = "w-full h-10 px-3 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/30";
+const inp = "w-full h-11 px-3 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/30";
 
 function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (

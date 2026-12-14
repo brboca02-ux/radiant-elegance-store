@@ -83,7 +83,7 @@ export function ShowcaseCarousel() {
           className="flex gap-4 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4"
         >
           {showcaseProducts.map((p) => (
-            <div key={p.node.id} className="shrink-0 w-[120px] sm:w-[140px] md:w-[160px] snap-start">
+            <div key={p.node.id} className="shrink-0 w-[136px] sm:w-[152px] md:w-[164px] snap-start">
               <ProductCard product={p} size="compact" />
             </div>
           ))}

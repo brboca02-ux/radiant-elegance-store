@@ -71,7 +71,7 @@ export function NewsletterCapture({ compact = false }: { compact?: boolean }) {
           placeholder="seu@email.com"
           aria-label="E-mail"
           autoComplete="email"
-          className="w-full bg-background border border-border rounded-md pl-10 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full h-11 bg-background border border-border rounded-md pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
       <div className="relative">
@@ -85,12 +85,12 @@ export function NewsletterCapture({ compact = false }: { compact?: boolean }) {
           placeholder="WhatsApp (opcional)"
           aria-label="WhatsApp (opcional)"
           autoComplete="tel"
-          className="w-full bg-background border border-border rounded-md pl-10 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full h-11 bg-background border border-border rounded-md pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
       <button
         type="submit"
-        className="w-full bg-foreground text-background rounded-md py-2.5 text-sm font-semibold tracking-wide hover:bg-foreground/90 transition"
+        className="w-full min-h-11 bg-foreground text-background rounded-md py-2.5 text-sm font-semibold tracking-wide hover:bg-foreground/90 transition"
       >
         Quero receber novidades
       </button>

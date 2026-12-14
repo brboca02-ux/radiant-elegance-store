@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { formatPrice, STORE_INFO, buildWhatsAppLink } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useProductsStore } from "@/stores/productsStore";
 import { productToShopify } from "@/lib/mockProducts";
-import { Loader2, ShieldCheck, Truck, RefreshCcw, MapPin, MessageCircle, Flame, X, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { Loader2, ShieldCheck, Truck, RefreshCcw, MapPin, MessageCircle, Flame, X, ChevronLeft, ChevronRight, Check, ShoppingBag } from "lucide-react";
 import { buildSrcSet, PDP_SIZES, BLUR_PLACEHOLDER } from "@/lib/image";
 import { RelatedProducts } from "@/components/RelatedProducts";
 
@@ -267,6 +268,7 @@ function ProductPage() {
         quantity: 1,
         selectedOptions: selected.selectedOptions,
       });
+      toast.success("Adicionado à sacola", { description: data.title });
     } finally {
       setIsAdding(false);
     }
@@ -323,11 +325,11 @@ function ProductPage() {
     <div className="bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <nav aria-label="breadcrumb" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 text-xs text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-1.5">
-          <li><Link to="/" className="hover:text-foreground transition">Início</Link></li>
+      <nav aria-label="breadcrumb" className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-2 text-xs text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li><Link to="/" className="min-h-11 inline-flex items-center px-1.5 -mx-1.5 hover:text-foreground transition">Início</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link to="/colecao" search={{}} className="hover:text-foreground transition">Coleção</Link></li>
+          <li><Link to="/colecao" search={{}} className="min-h-11 inline-flex items-center px-1.5 -mx-1.5 hover:text-foreground transition">Coleção</Link></li>
           <li aria-hidden="true">/</li>
           <li className="text-foreground truncate max-w-[60vw]" aria-current="page">{data.title}</li>
         </ol>
@@ -500,7 +502,7 @@ function ProductPage() {
                 </span>
               ) : lowStock ? (
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full">
-                  <Flame className="h-3.5 w-3.5" /> Últimas {selected!.quantityAvailable} peças
+                  <Flame className="h-3.5 w-3.5" /> {selected!.quantityAvailable === 1 ? "Última 1 peça" : `Últimas ${selected!.quantityAvailable} peças`}
                 </span>
               ) : (
                 selected && (
@@ -529,7 +531,7 @@ function ProductPage() {
                       title={c}
                       aria-label={`Cor ${c}`}
                       aria-pressed={active}
-                      className={`relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border transition ${active ? "ring-2 ring-primary ring-offset-2 border-primary" : "border-border hover:border-foreground/50"} ${!avail ? "opacity-40" : ""}`}
+                      className={`relative h-11 w-11 rounded-full border transition ${active ? "ring-2 ring-primary ring-offset-2 border-primary" : "border-border hover:border-foreground/50"} ${!avail ? "opacity-40" : ""}`}
                       style={{ backgroundColor: colorSwatch(c, colorHexMap[c]) }}
                     >
                       {active && (
@@ -558,7 +560,7 @@ function ProductPage() {
                       onClick={() => setSize(s)}
                       disabled={!avail}
                       aria-pressed={active}
-                      className={`min-w-10 sm:min-w-12 h-9 sm:h-10 px-3 sm:px-4 text-xs sm:text-sm font-semibold rounded-md border transition ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground/60"} ${!avail ? "opacity-40 line-through cursor-not-allowed" : ""}`}
+                      className={`min-w-11 h-11 px-3.5 sm:px-4 text-xs sm:text-sm font-semibold rounded-md border transition ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground/60"} ${!avail ? "opacity-40 line-through cursor-not-allowed" : ""}`}
                     >
                       {s}
                     </button>
@@ -569,13 +571,13 @@ function ProductPage() {
           )}
 
           <div className="mt-6 space-y-2.5 w-full">
-            <Button onClick={handleAdd} disabled={isAdding || soldOut || !selected} size="xl" className="w-full min-w-0 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 text-sm sm:text-base whitespace-normal">
-              {isAdding ? <Loader2 className="w-4 h-4 animate-spin" /> : soldOut ? "Indisponível" : "🛒 Adicionar à Sacola"}
+            <Button onClick={handleAdd} disabled={isAdding || soldOut || !selected} size="xl" className="w-full min-w-0 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 px-5 sm:px-8 tracking-[0.12em] sm:tracking-[0.2em] text-xs sm:text-sm whitespace-normal text-center">
+              {isAdding ? <Loader2 className="w-4 h-4 animate-spin" /> : soldOut ? "Indisponível" : <><ShoppingBag className="w-4 h-4 shrink-0" /><span>Adicionar à Sacola</span></>}
             </Button>
-            <Button asChild size="xl" className="w-full min-w-0 rounded-full bg-[#25D366] hover:bg-[#25D366]/90 text-white h-14 text-sm sm:text-base whitespace-normal">
-              <a href={waLink} target="_blank" rel="noopener noreferrer" onClick={() => track.whatsappClick("product")} className="flex items-center justify-center gap-2 px-3">
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span className="truncate">Comprar pelo WhatsApp</span>
+            <Button asChild size="xl" className="w-full min-w-0 rounded-full bg-[#15803D] hover:bg-[#166534] text-white h-14 px-5 sm:px-8 tracking-[0.1em] sm:tracking-[0.18em] text-xs sm:text-sm whitespace-normal text-center">
+              <a href={waLink} target="_blank" rel="noopener noreferrer" onClick={() => track.whatsappClick("product")} className="flex items-center justify-center gap-2">
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Comprar pelo WhatsApp</span>
               </a>
             </Button>
           </div>

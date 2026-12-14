@@ -1,7 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { storefrontApiRequest, SEARCH_SUGGESTIONS_QUERY, formatPrice } from "@/lib/shopify";
+import { useProductsStore } from "@/stores/productsStore";
+import { productToShopify } from "@/lib/mockProducts";
 import { track } from "@/lib/analytics";
 
 
@@ -36,6 +38,7 @@ export function SearchBox({ onNavigate, autoFocus = false, variant = "light" }: 
   const [active, setActive] = useState(-1);
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
+  const products = useProductsStore((s) => s.products);
 
   useEffect(() => {
     function onDown(e: MouseEvent) {
@@ -47,19 +50,45 @@ export function SearchBox({ onNavigate, autoFocus = false, variant = "light" }: 
 
   useEffect(() => {
     const term = q.trim().slice(0, 80).replace(/["\\():*?]/g, " ").replace(/\s+/g, " ").trim();
-    if (term.length < 2) { setResults([]); setActive(-1); return; }
+    if (term.length < 2) { setResults([]); setActive(-1); setLoading(false); return; }
+
+    const activeProducts = products.filter((p) => p.status === "ativo");
+    if (activeProducts.length > 0) {
+      const lower = term.toLowerCase();
+      const matched = activeProducts
+        .filter((p) =>
+          p.name.toLowerCase().includes(lower) ||
+          p.category_id.toLowerCase().includes(lower) ||
+          p.description.toLowerCase().includes(lower) ||
+          p.variants.some((v) => v.color?.toLowerCase().includes(lower)),
+        )
+        .slice(0, 6)
+        .map((p) => productToShopify(p).node as Suggestion);
+      setResults(matched);
+      setActive(-1);
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
     setLoading(true);
     const t = setTimeout(async () => {
       try {
         const query = `title:*${term}* OR product_type:*${term}* OR tag:*${term}*`;
         const data = await storefrontApiRequest(SEARCH_SUGGESTIONS_QUERY, { query });
-        const list = (data?.data?.products?.edges ?? []).map((e: { node: Suggestion }) => e.node);
-        setResults(list);
-        setActive(-1);
-      } finally { setLoading(false); }
+        if (!cancelled) {
+          const list = (data?.data?.products?.edges ?? []).map((e: { node: Suggestion }) => e.node);
+          setResults(list);
+          setActive(-1);
+        }
+      } catch {
+        if (!cancelled) setResults([]);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     }, 250);
-    return () => clearTimeout(t);
-  }, [q]);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [q, products]);
 
 
   const submit = () => {
@@ -95,7 +124,7 @@ export function SearchBox({ onNavigate, autoFocus = false, variant = "light" }: 
       <form
         role="search"
         onSubmit={(e) => { e.preventDefault(); submit(); }}
-        className={`flex items-center gap-2 rounded-full px-5 py-3 focus-within:ring-1 ${
+        className={`flex items-center gap-2 rounded-full px-4 min-h-11 focus-within:ring-1 ${
           variant === "dark"
             ? "bg-black/40 border border-gold/20 text-foreground focus-within:ring-gold/50"
             : "bg-secondary border border-transparent text-muted-foreground focus-within:ring-primary/40"
@@ -117,7 +146,7 @@ export function SearchBox({ onNavigate, autoFocus = false, variant = "light" }: 
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listboxId}-opt-${active}` : undefined}
           placeholder="Buscar por nome, cor, categoria..."
-          className={`bg-transparent flex-1 text-sm outline-none min-w-0 ${
+          className={`bg-transparent flex-1 min-h-10 py-1.5 text-sm outline-none min-w-0 [&::-webkit-search-cancel-button]:appearance-none ${
             variant === "dark"
               ? "text-foreground placeholder:text-foreground/60"
               : "text-foreground placeholder:text-muted-foreground"
@@ -172,7 +201,7 @@ export function SearchBox({ onNavigate, autoFocus = false, variant = "light" }: 
             <button
               type="button"
               onClick={submit}
-              className="w-full text-center text-xs font-semibold py-2.5 bg-secondary hover:bg-secondary/70"
+              className="w-full min-h-11 text-center text-xs font-semibold py-2.5 bg-secondary hover:bg-secondary/70"
             >
               Ver todos os resultados para "{q}"
             </button>

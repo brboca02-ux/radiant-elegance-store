@@ -85,7 +85,7 @@ export function TrustStrip() {
   return (
     <div className="bg-black border-y border-gold/10 py-3 md:py-6">
       <div className="max-w-[1400px] mx-auto px-4 lg:px-10">
-        <div className="flex overflow-x-auto sm:grid sm:grid-cols-3 gap-6 md:gap-12 no-scrollbar">
+        <div className="flex overflow-x-auto sm:grid sm:grid-cols-3 gap-6 md:gap-12 no-scrollbar snap-x snap-mandatory px-1">
           {[
             { 
               i: Truck, 
@@ -103,7 +103,7 @@ export function TrustStrip() {
               d: "Sua compra protegida com as melhores tecnologias de segurança." 
             }
           ].map((item, idx) => (
-            <div key={idx} className="flex flex-col items-center text-center space-y-2 group flex-shrink-0 min-w-[240px] sm:min-w-0">
+            <div key={idx} className="flex flex-col items-center text-center space-y-2 group flex-shrink-0 min-w-[200px] sm:min-w-0 snap-start">
               <div className="p-2 rounded-full bg-gold/5 border border-gold/10 group-hover:border-gold/30 transition-colors">
                 <item.i className="h-4 w-4 md:h-6 md:w-6 text-gold" strokeWidth={1.2} />
               </div>
@@ -253,13 +253,13 @@ export function LookbookSection() {
           e o cuidado de uma loja física feita por gente da cidade.
         </p>
         <div className="pt-2 flex flex-wrap gap-3 justify-center">
-          <Button size="xl" className="bg-gold hover:bg-gold/90 text-primary-foreground rounded-none px-8" asChild>
+          <Button size="xl" className="bg-gold hover:bg-gold/90 text-primary-foreground rounded-none px-6 sm:px-8 max-w-full whitespace-normal text-center h-auto min-h-12 py-3 tracking-[0.14em] sm:tracking-[0.22em]" asChild>
             <Link to="/colecao" search={{ c: undefined }}>Explorar coleção</Link>
           </Button>
-          <Button size="xl" variant="outline" className="bg-transparent border-gold text-gold hover:bg-gold hover:text-primary-foreground rounded-none px-8" asChild>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              <Instagram className="w-4 h-4 mr-2" strokeWidth={1.5} />
-              Siga @{INSTAGRAM_HANDLE}
+          <Button size="xl" variant="outline" className="bg-transparent border-gold text-gold hover:bg-gold hover:text-primary-foreground rounded-none px-5 sm:px-8 max-w-full whitespace-normal text-center h-auto min-h-12 py-3 tracking-[0.1em] sm:tracking-[0.22em]" asChild>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 max-w-full">
+              <Instagram className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+              <span className="break-all sm:break-normal">Siga @{INSTAGRAM_HANDLE}</span>
             </a>
           </Button>
         </div>
@@ -349,11 +349,11 @@ export function InstagramSection() {
         <div className="text-center">
           <Button
             size="lg"
-            className="bg-foreground hover:bg-foreground/90 text-background rounded-none px-8"
+            className="bg-foreground hover:bg-foreground/90 text-background rounded-none px-5 sm:px-8 max-w-full whitespace-normal text-center h-auto min-h-11 py-3 tracking-[0.1em] sm:tracking-[0.18em]"
             asChild
           >
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              Seguir @{INSTAGRAM_HANDLE}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center max-w-full">
+              <span className="break-all sm:break-normal">Seguir @{INSTAGRAM_HANDLE}</span>
             </a>
           </Button>
         </div>

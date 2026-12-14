@@ -339,14 +339,14 @@ export function Header() {
                               <p className="text-[11px] uppercase tracking-wider text-foreground/60 mt-2 mb-1">
                                 {col.title}
                               </p>
-                              <ul className="space-y-1.5">
+                                <ul className="space-y-1">
                                 {col.items.map((it) => (
                                   <li key={it.label}>
                                     <Link
                                       to="/colecao"
                                       search={{ c: it.c } as SearchParam as never}
                                       onClick={() => setOpen(false)}
-                                      className={`block text-sm py-1 hover:text-gold transition ${
+                                      className={`flex items-center min-h-11 text-sm py-2 hover:text-gold transition ${
                                         it.highlight ? "text-gold font-medium" : "text-foreground/80"
                                       }`}
                                     >
@@ -377,6 +377,13 @@ export function Header() {
                 className="block px-5 py-3 text-base font-semibold border-b border-gold/20 text-foreground hover:text-gold transition"
               >
                 Sobre
+              </Link>
+              <Link
+                to="/pedido/acompanhar"
+                onClick={() => setOpen(false)}
+                className="block px-5 py-3 text-base font-semibold border-b border-gold/20 text-foreground hover:text-gold transition"
+              >
+                Acompanhar Pedido
               </Link>
               {isAdmin && (
                 <Link

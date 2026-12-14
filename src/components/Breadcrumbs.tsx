@@ -52,7 +52,7 @@ export function Breadcrumbs({ items, className }: Props) {
                   {last || !it.href ? (
                     <span className="px-1">{it.name}</span>
                   ) : (
-                    <a href={it.href} className="hover:text-foreground transition min-h-[44px] inline-flex items-center px-2 -mx-1">
+                    <a href={it.href} className="hover:text-foreground transition min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-2 -mx-1">
                       {it.name}
                     </a>
                   )}

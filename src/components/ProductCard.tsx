@@ -132,7 +132,7 @@ export function ProductCard({ product, size = "default" }: { product: ShopifyPro
           onClick={onAdd}
           disabled={isAdding || !variant || soldOut}
           aria-label={soldOut ? "Produto esgotado" : `Comprar ${product.node.title}`}
-          className="absolute bottom-0 inset-x-0 bg-foreground text-background text-[11px] tracking-[0.25em] uppercase py-3 translate-y-full group-hover:translate-y-0 focus-visible:translate-y-0 transition-transform duration-500 flex items-center justify-center disabled:opacity-60"
+          className="hidden lg:flex absolute bottom-0 inset-x-0 bg-foreground text-background text-[11px] tracking-[0.25em] uppercase min-h-11 py-3 translate-y-full group-hover:translate-y-0 focus-visible:translate-y-0 transition-transform duration-500 items-center justify-center disabled:opacity-60"
         >
           {isAdding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : soldOut ? "Esgotado" : "Comprar"}
         </button>
@@ -148,8 +148,8 @@ export function ProductCard({ product, size = "default" }: { product: ShopifyPro
         <h3
           className={`min-w-0 font-display leading-snug overflow-hidden ${
             size === "compact"
-              ? "text-[10px] md:text-[11px] line-clamp-2 min-h-[2.4em]"
-              : "text-[11px] sm:text-[13px] md:text-sm line-clamp-2 min-h-[2.6em]"
+              ? "text-[10px] md:text-[11px] line-clamp-2 min-h-[2.75em]"
+              : "text-[11px] sm:text-[13px] md:text-sm line-clamp-2 min-h-[2.75em]"
           }`}
         >
           {product.node.title}
